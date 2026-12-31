@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>כמה שמן אתה באמת?</title>
+<meta name="description" content="ענה על 4 שאלות וקבל תעודה משנת חיים!" />
+<!-- Link preview (WhatsApp etc.): the calculator header — dark background,
+     institute kicker, big title with שמן highlighted, subtitle, logo.
+     Absolute URL: WhatsApp ignores relative og:image paths. -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="he_IL" />
+<meta property="og:url" content="https://ohadsolomon.github.io/kama-shamen/" />
+<meta property="og:title" content="כמה שמן אתה באמת?" />
+<meta property="og:description" content="ענה על 4 שאלות וקבל תעודה משנת חיים!" />
+<meta property="og:image" content="https://ohadsolomon.github.io/kama-shamen/assets/share.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ראש המחשבון: המכון הלאומי למדע מדויק — כמה שמן אתה באמת? ענה על 4 שאלות וקבל תעודה משנת חיים! לצד הלוגו, איש שמן קריח עם מדליית זהב ומחשבון על משקל" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="כמה שמן אתה באמת?" />
+<meta name="twitter:description" content="ענה על 4 שאלות וקבל תעודה משנת חיים!" />
+<meta name="twitter:image" content="https://ohadsolomon.github.io/kama-shamen/assets/share.jpg" />
+<meta name="twitter:image:alt" content="הלוגו של המחשבון לצד הכותרת כמה שמן אתה באמת?" />
+<link rel="icon" type="image/webp" href="assets/logo.webp" />
+<link rel="apple-touch-icon" href="assets/logo.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+<style>
+  /* פונט "ירדן" של אאא: אם הוא מותקן במכשיר הוא ישמש לכותרות.
+     ההורדה מהאתר דורשת רישום אישי והסכמה לתנאי הרישיון, לכן עד אז
+     משמש תחליף חינמי קרוב בסגנון (Rubik Bubbles). */
+  @font-face{
+    font-family:"Yarden";
+    src:local("Yarden"),local("Yarden Regular"),local("Yarden-Regular"),
+        local("Yarden Bold"),local("Yarden-Bold"),local("ירדן");
+    font-display:swap;
+  }
+  :root{
+    --bg:#f5c518;
+    --bg2:#f0b90b;
+    --ink:#1c1710;
+    --muted:#5c4d22;
+    --card:#fffdf4;
+    --card2:#fff6d8;
+    --line:#1c1710;
+    --accent:#e4572e;
+    --accent-ink:#fff;
+    --teal:#147d74;
+    --teal-soft:#d9f0ec;
+    --selected:#1c1710;
+    --selected-ink:#ffd94d;
+    --shadow:#1c1710;
+    --input-bg:#fff;
+    --bar-track:#e8d9a0;
+    --display:"Yarden","Rubik Bubbles","Heebo",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171410;
+      --bg2:#100e0b;
+      --ink:#f7ecd2;
+      --muted:#c9b98f;
+      --card:#221d16;
+      --card2:#2a2318;
+      --line:#f0d48a;
+      --accent:#ff7a45;
+      --accent-ink:#1c1005;
+      --teal:#3ec6b8;
+      --teal-soft:#173a36;
+      --selected:#f5c518;
+      --selected-ink:#1c1710;
+      --shadow:#000;
+      --input-bg:#171410;
+      --bar-track:#3a3222;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;
+    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255,255,255,.35), transparent 34rem),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100vh;
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 56px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:14px 0 6px;position:relative}
+  .kicker{
+    display:inline-block;font-family:var(--display);font-size:1.05rem;letter-spacing:.02em;
+    border:2px solid var(--line);border-radius:999px;padding:4px 16px;
+    background:var(--card);box-shadow:3px 3px 0 var(--shadow);
+    transform:rotate(-1.2deg);
+  }
+  h1{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(2.6rem,8.5vw,4.8rem);line-height:1.12;margin:16px 0 8px;
+  }
+  h1 .hl{
+    background:var(--ink);color:#ffd94d;padding:0 .18em;border-radius:.14em;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  @media (prefers-color-scheme: dark){ h1 .hl{background:#f5c518;color:#1c1710} }
+  .sub{color:var(--muted);font-weight:600;font-size:1.05rem;margin:0}
+  .sub small{font-weight:500}
+  /* logo integrated into the title row, beside the headline */
+  .title-row{
+    display:flex;align-items:center;justify-content:center;gap:20px;
+    margin-top:18px;text-align:start;
+  }
+  .logo{
+    flex:0 0 auto;width:clamp(84px,18vw,132px);height:auto;aspect-ratio:1;
+    border-radius:22%;border:2.5px solid var(--line);
+    box-shadow:5px 5px 0 var(--shadow);transform:rotate(-2deg);
+  }
+  .title-text h1{margin:0 0 6px}
+  @media (max-width:560px){
+    .title-row{gap:14px;margin-top:14px}
+    .logo{width:80px;box-shadow:4px 4px 0 var(--shadow)}
+    .title-text h1{font-size:2.35rem}
+    .sub{font-size:.98rem}
+  }
+
+  /* ---------- sticky score bar ---------- */
+  .scorebar{
+    position:sticky;top:10px;z-index:20;margin:22px auto 26px;max-width:640px;
+    display:flex;align-items:center;gap:14px;justify-content:space-between;
+    background:var(--card);border:2.5px solid var(--line);border-radius:16px;
+    box-shadow:5px 5px 0 var(--shadow);padding:10px 18px;
+  }
+  .scorebar .lbl{font-weight:800;font-size:.9rem;color:var(--muted);line-height:1.2}
+  .scorebar .tier{font-weight:900;font-size:1.02rem;line-height:1.25}
+  .scorebar .num{
+    font-family:var(--display);font-size:2.4rem;line-height:1;
+    min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .scorebar .pts{font-weight:800;color:var(--muted);font-size:.85rem}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+  @media (min-width:900px){
+    .grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+    .result-col{position:sticky;top:104px}
+  }
+  .stack{display:grid;gap:22px}
+
+  section.card{
+    background:var(--card);border:2.5px solid var(--line);border-radius:20px;
+    box-shadow:6px 6px 0 var(--shadow);padding:22px;
+  }
+  .step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .step-no{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;
+    border:2.5px solid var(--line);box-shadow:2.5px 2.5px 0 var(--shadow);
+  }
+  h2{font-family:var(--display);font-weight:400;font-size:1.55rem;margin:2px 0 2px;line-height:1.25}
+  .hint{color:var(--muted);font-weight:500;margin:0 0 16px;padding-inline-start:50px;font-size:.96rem;line-height:1.55}
+  @media (max-width:480px){ .hint{padding-inline-start:0} }
+
+  /* toggle / option buttons */
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.three{grid-template-columns:1fr 1fr 1fr}
+  @media (max-width:640px){ .opts.three{grid-template-columns:1fr} }
+  @media (max-width:520px){ .opts.two{grid-template-columns:1fr} }
+  .opt{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    text-align:start;width:100%;min-height:56px;padding:12px 16px;
+    background:var(--card2);border:2.5px solid var(--line);border-radius:14px;
+    font-weight:700;font-size:1.02rem;line-height:1.3;
+    transition:transform .12s ease, background .12s ease, color .12s ease;
+  }
+  .opt:hover{transform:translate(-1px,-1px)}
+  .opt .p{
+    direction:ltr;unicode-bidi:isolate;
+    flex:0 0 auto;font-weight:900;font-size:.9rem;border:2px solid var(--line);
+    border-radius:999px;padding:2px 10px;background:var(--card);font-variant-numeric:tabular-nums;
+  }
+  .opt[aria-pressed="true"],.opt[aria-checked="true"]{
+    background:var(--selected);color:var(--selected-ink);
+    box-shadow:3px 3px 0 var(--shadow);
+  }
+  .opt[aria-pressed="true"] .p,.opt[aria-checked="true"] .p{
+    background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+  }
+  .opt small{display:block;font-weight:500;font-size:.85rem;opacity:.75}
+
+  /* ---------- BMI form ---------- */
+  .bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:460px){ .bmi-grid{grid-template-columns:1fr} }
+  label.field{display:grid;gap:5px;font-weight:700;font-size:.94rem;align-content:start}
+  label.field input{
+    min-height:50px;padding:10px 14px;border:2.5px solid var(--line);border-radius:12px;
+    background:var(--input-bg);font-weight:700;font-size:1.08rem;width:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .sex-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sex-btn{
+    min-height:50px;padding:10px;border:2.5px solid var(--line);border-radius:12px;
+    background:var(--card2);font-weight:800;font-size:1.02rem;
+    transition:background .12s ease,color .12s ease;
+  }
+  .sex-btn[aria-pressed="true"]{
+    background:var(--selected);color:var(--selected-ink);box-shadow:3px 3px 0 var(--shadow);
+  }
+  .field-lbl{font-weight:700;font-size:.94rem;display:block;margin-bottom:5px}
+  .bmi-result{
+    margin-top:16px;border:2.5px dashed var(--bar-track);border-radius:14px;
+    padding:14px 16px;font-weight:600;line-height:1.6;color:var(--muted);
+    background:var(--card2);
+  }
+  .bmi-result.ready{border-style:solid;border-color:var(--teal);color:var(--ink);background:var(--teal-soft)}
+  .bmi-result .bmi-big{
+    font-family:var(--display);font-size:2rem;line-height:1.1;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .bmi-result .bmi-pts{font-weight:900;color:var(--accent)}
+  .bmi-note{font-size:.88rem;font-weight:500;margin-top:6px}
+  label.field input.active{outline:3px solid var(--teal);outline-offset:2px;background:var(--teal-soft)}
+  /* Floating keypad window: fixed to the viewport, so it is always
+     fully visible whichever BMI field was tapped. */
+  .keypad{
+    position:fixed;inset:0;z-index:70;display:grid;place-items:center;
+    padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(18,14,7,.62);
+  }
+  .keypad[hidden]{display:none}
+  .keypad-card{
+    width:100%;max-width:380px;max-height:100%;overflow:auto;
+    background:var(--card);border:2.5px solid var(--line);border-radius:20px;
+    box-shadow:6px 6px 0 var(--shadow);padding:18px;outline:none;
+  }
+  .keypad-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .keypad-label{font-family:var(--display);font-size:1.55rem;line-height:1.2}
+  .keypad-close{
+    width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line);
+    background:var(--card2);font-weight:900;font-size:1.1rem;line-height:1;
+    display:grid;place-items:center;
+  }
+  .keypad-value{
+    display:flex;align-items:baseline;justify-content:center;gap:8px;
+    border:2.5px solid var(--line);border-radius:14px;background:var(--card2);
+    padding:8px 14px;margin-bottom:12px;min-height:74px;
+  }
+  .keypad-value .v{
+    direction:ltr;unicode-bidi:isolate;
+    font-family:var(--display);font-size:2.7rem;line-height:1.15;
+    font-variant-numeric:tabular-nums;
+  }
+  .keypad-value .u{color:var(--muted);font-weight:800}
+  .keypad-grid{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .key{min-height:54px;border:2.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:900;font-size:1.3rem;box-shadow:2.5px 2.5px 0 var(--shadow)}
+  .key:active{transform:translate(1px,1px);box-shadow:1.5px 1.5px 0 var(--shadow)}
+  .keypad-actions{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;margin-top:12px}
+  .keypad-actions.no-next{grid-template-columns:1fr 1.8fr}
+  .keypad-actions button{
+    min-height:54px;border:2.5px solid var(--line);border-radius:14px;
+    background:var(--card2);font-weight:900;font-size:1.05rem;
+    box-shadow:3px 3px 0 var(--shadow);
+  }
+  .keypad-actions button:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+  .keypad-actions button[hidden]{display:none}
+  #keypadConfirm{background:var(--teal);color:#fff;font-size:1.2rem}
+  @media (prefers-color-scheme: dark){ #keypadConfirm{color:#06231f} }
+
+  /* ---------- diet slider ---------- */
+  .slider-top{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+  .slider-top .n{
+    font-family:var(--display);font-size:3.2rem;line-height:1;
+    font-variant-numeric:tabular-nums;min-width:1.4ch;text-align:center;
+  }
+  .slider-top .u{color:var(--muted);font-weight:700}
+  .slider-wrap{padding:10px 4px 0}
+  input[type="range"].diet-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:18px;border-radius:999px;
+    border:2.5px solid var(--line);background:var(--bar-track);cursor:pointer;margin:8px 0;
+  }
+  input[type="range"].diet-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:36px;height:36px;border-radius:50%;
+    background:var(--accent);border:3px solid var(--line);
+    box-shadow:3px 3px 0 var(--shadow);cursor:grab;
+  }
+  input[type="range"].diet-slider::-moz-range-thumb{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--accent);border:3px solid var(--line);
+    box-shadow:3px 3px 0 var(--shadow);cursor:grab;
+  }
+  .slider-ticks{
+    display:flex;justify-content:space-between;color:var(--muted);
+    font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums;padding:0 2px;
+  }
+  .slider-ticks span{min-width:1.2em;text-align:center}
+  .step-pts{text-align:center;font-weight:800;margin:12px 0 0;color:var(--muted)}
+  .step-pts b{color:var(--accent);font-size:1.1rem}
+
+  /* ---------- kept-weight counters ---------- */
+  .kept-opts{display:grid;gap:12px}
+  .kept-card{
+    background:var(--card2);border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;
+  }
+  .kept-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .kept-top .t{font-weight:800;font-size:1.04rem;line-height:1.35}
+  .kept-top .p{
+    direction:ltr;unicode-bidi:isolate;flex:0 0 auto;font-weight:900;font-size:.9rem;
+    border:2px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card);
+    font-variant-numeric:tabular-nums;
+  }
+  .kept-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:12px;flex-wrap:wrap;
+  }
+  .kept-row .q{font-weight:700;color:var(--muted)}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .step-btn{
+    width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);
+    background:var(--card);font-weight:900;font-size:1.35rem;line-height:1;
+    box-shadow:2.5px 2.5px 0 var(--shadow);display:grid;place-items:center;
+  }
+  .step-btn:active{transform:translate(1px,1px);box-shadow:1.5px 1.5px 0 var(--shadow)}
+  .step-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+  .step-num{
+    font-family:var(--display);font-size:1.9rem;line-height:1;min-width:1.3ch;
+    text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .kept-total{font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;min-width:9ch;text-align:end}
+  .kept-single{
+    display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;
+    background:var(--card2);border:2.5px solid var(--line);border-radius:14px;padding:16px;
+  }
+  .kept-controls{display:grid;gap:8px;justify-items:center}
+  .kept-single .kept-total{min-width:0;text-align:center}
+  .kept-note{margin:0;font-weight:800;font-size:1.04rem;line-height:1.55}
+  @media (max-width:480px){ .kept-single{gap:12px;padding:14px} .kept-note{font-size:.96rem} }
+
+  /* ---------- rank + medal ---------- */
+  .rank-line{
+    display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;
+    font-family:var(--display);font-size:1.45rem;line-height:1.25;text-align:center;
+  }
+  .medal{
+    position:relative;z-index:0;flex:0 0 auto;border-radius:50%;
+    border:3px solid var(--line);display:grid;place-items:center;
+    font-family:"Heebo",sans-serif;font-weight:900;color:#1c1710;
+    box-shadow:2.5px 2.5px 0 var(--shadow), inset 0 0 0 4px rgba(255,255,255,.35);
+    width:40px;height:40px;font-size:1.15rem;background:#9c6b43;
+    transition:width .3s ease,height .3s ease,background .3s ease;
+  }
+  .medal::before,.medal::after{
+    content:"";position:absolute;top:-13px;width:11px;height:20px;z-index:-1;
+    border:2.5px solid var(--line);
+  }
+  .medal::before{inset-inline-start:22%;background:var(--accent);transform:rotate(14deg)}
+  .medal::after{inset-inline-end:22%;background:var(--teal);transform:rotate(-14deg)}
+
+  /* ---------- result certificate ---------- */
+  .cert{
+    position:relative;background:var(--card);border:2.5px solid var(--line);
+    border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:28px 22px 22px;
+    overflow:hidden;
+  }
+  .cert::before{
+    content:"";position:absolute;inset:8px;border:2px dashed var(--bar-track);
+    border-radius:14px;pointer-events:none;
+  }
+  .cert-inner{position:relative}
+  .cert .cert-title{
+    text-align:center;font-family:var(--display);font-size:1.9rem;line-height:1.2;margin:0;
+  }
+  .cert .partial{
+    text-align:center;margin:8px auto 0;width:fit-content;max-width:100%;
+    border:2px solid var(--accent);color:var(--accent);border-radius:999px;
+    font-weight:800;font-size:.86rem;padding:3px 14px;display:none;
+  }
+  .cert .partial.show{display:block}
+  .cert .big{
+    text-align:center;font-family:var(--display);
+    font-size:clamp(4.6rem,15vw,6.6rem);line-height:1.05;margin:4px 0 0;
+    font-variant-numeric:tabular-nums;
+  }
+  .cert .big-unit{text-align:center;font-weight:800;color:var(--muted);margin:0;font-size:1.02rem}
+  .verdict{text-align:center;margin:16px 0 4px}
+  .verdict .title{
+    font-family:var(--display);font-size:clamp(1.5rem,5.4vw,1.95rem);line-height:1.3;
+    max-width:22ch;margin:0 auto;
+  }
+
+  /* scale */
+  .scale{margin:22px 2px 4px}
+  .scale-track{
+    position:relative;height:16px;border:2.5px solid var(--line);border-radius:999px;
+    background:linear-gradient(to left,var(--teal) 0%,#a8c256 15%,#f5c518 30%,#e4572e 60%,#b02a1e 90%);
+  }
+  .scale-marker{
+    position:absolute;top:50%;width:30px;height:30px;border-radius:50%;
+    background:var(--card);border:3px solid var(--line);
+    transform:translate(50%,-50%); /* RTL: right = 0 */
+    transition:right .45s cubic-bezier(.34,1.4,.64,1);
+    box-shadow:2px 2px 0 var(--shadow);
+  }
+  .scale-labels{
+    display:flex;justify-content:space-between;color:var(--muted);
+    font-weight:700;font-size:.78rem;margin-top:8px;font-variant-numeric:tabular-nums;
+  }
+
+  /* breakdown */
+  .breakdown{margin-top:20px;border-top:2px dashed var(--bar-track);padding-top:14px}
+  .breakdown h3{margin:0 0 10px;font-family:var(--display);font-weight:400;font-size:1.25rem}
+  .brow{
+    display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+    font-weight:600;border-bottom:1px dotted var(--bar-track);
+  }
+  .brow:last-child{border-bottom:none}
+  .brow .v{direction:ltr;unicode-bidi:isolate;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .brow.zero{color:var(--muted);font-weight:500}
+  .brow.pending{color:var(--accent);font-weight:700}
+  .brow .v.neg{color:var(--teal)}
+  .brow.total{border-top:2.5px solid var(--line);margin-top:6px;padding-top:12px;font-size:1.1rem;font-weight:900}
+
+  /* ---------- selfie / ID card ---------- */
+  .selfie{margin-top:22px;border-top:2px dashed var(--bar-track);padding-top:18px}
+  .selfie h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:1.35rem;text-align:center}
+  .selfie p{color:var(--muted);font-weight:600;text-align:center;margin:0 auto 14px;max-width:40ch;line-height:1.55}
+  .btn-name{
+    width:100%;min-height:54px;margin-bottom:10px;border:2.5px solid var(--line);
+    border-radius:14px;background:var(--accent);color:var(--accent-ink);
+    font-weight:900;font-size:1.08rem;
+    box-shadow:4px 4px 0 var(--shadow);transition:transform .1s ease;
+  }
+  .btn-name:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+  .btn-name .chosen{text-decoration:underline;text-underline-offset:3px}
+  .name-overlay{
+    position:fixed;inset:0;z-index:80;display:none;overflow:auto;
+    background:rgba(18,14,7,.62);padding:20px 14px;
+    padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .name-overlay.show{display:grid;place-items:center}
+  .name-overlay .box{
+    width:100%;max-width:420px;text-align:center;color:var(--ink);
+    background:var(--card);border:2.5px solid var(--line);border-radius:20px;
+    box-shadow:6px 6px 0 var(--shadow);padding:22px 18px;
+  }
+  .name-overlay h3{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0 0 6px}
+  .name-overlay .name-hint{color:var(--muted);font-weight:600;margin:0 0 14px;line-height:1.5}
+  #nameInput{
+    width:100%;min-height:60px;padding:10px 14px;text-align:center;
+    border:2.5px solid var(--line);border-radius:14px;background:var(--input-bg);
+    font-family:var(--display);font-size:1.9rem;
+  }
+  .name-preview{min-height:1.6em;font-weight:800;color:var(--teal);margin:12px 0 0;font-size:1.05rem}
+  .name-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:14px}
+  .name-actions button{
+    min-height:54px;border:2.5px solid var(--line);border-radius:14px;
+    font-weight:900;font-size:1.08rem;box-shadow:3px 3px 0 var(--shadow);
+  }
+  .name-actions button:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+  #nameConfirm{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ #nameConfirm{color:#06231f} }
+  #nameCancel{background:var(--card2)}
+  /* two half-width buttons side by side, also on narrow phones */
+  .selfie-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-selfie,.btn-upload{
+    min-height:54px;padding:8px 6px;border:2.5px solid var(--line);border-radius:14px;
+    background:var(--teal);color:#fff;font-weight:900;font-size:1.02rem;line-height:1.3;
+    box-shadow:4px 4px 0 var(--shadow);transition:transform .1s ease;
+  }
+  @media (prefers-color-scheme: dark){ .btn-selfie,.btn-upload{color:#06231f} }
+  .btn-selfie:active,.btn-upload:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+  .id-preview{margin-top:16px;display:none}
+  .id-preview.show{display:block}
+  .id-preview img{
+    width:100%;height:auto;display:block;border-radius:14px;
+    border:2.5px solid var(--line);box-shadow:5px 5px 0 var(--shadow);
+  }
+  .id-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media (max-width:460px){ .id-actions{grid-template-columns:1fr} }
+  .btn-download{
+    min-height:52px;border:2.5px solid var(--line);border-radius:14px;
+    background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:1.02rem;
+    box-shadow:4px 4px 0 var(--shadow);display:grid;place-items:center;text-decoration:none;
+  }
+  .btn-whatsapp{
+    min-height:52px;border:2.5px solid var(--line);border-radius:14px;
+    background:#1faa55;color:#fff;font-weight:900;font-size:1.02rem;
+    box-shadow:4px 4px 0 var(--shadow);
+  }
+  .img-overlay{
+    position:fixed;inset:0;z-index:60;display:none;overflow:auto;
+    background:rgba(18,14,7,.94);padding:20px 14px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .img-overlay.show{display:grid;place-items:center}
+  .img-overlay .box{width:100%;max-width:780px;text-align:center;color:#fff}
+  .img-overlay h3{font-family:var(--display);font-weight:400;font-size:1.6rem;margin:0 0 12px}
+  .img-overlay img{
+    width:100%;height:auto;display:block;border-radius:12px;border:3px solid #fff;
+    -webkit-touch-callout:default;user-select:none;-webkit-user-select:none;
+  }
+  .img-overlay p{font-weight:700;line-height:1.65;margin:14px auto 0;max-width:52ch}
+  .overlay-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .overlay-actions .btn-overlay[hidden]{display:none}
+  @media (max-width:460px){ .overlay-actions{grid-template-columns:1fr} }
+  .btn-overlay{
+    min-height:52px;border:2.5px solid #1c1710;border-radius:12px;background:#fff;
+    color:#1c1710;font-weight:900;font-size:1.02rem;display:grid;place-items:center;
+    text-decoration:none;cursor:pointer;
+  }
+  .btn-overlay.primary{background:var(--accent);color:#fff}
+  .selfie-msg{text-align:center;font-weight:800;color:var(--teal);min-height:1.5em;margin:12px 0 0;line-height:1.5}
+  .privacy{font-size:.84rem!important;margin-top:10px!important}
+
+  .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+  .btn-copy{
+    min-height:52px;border:2.5px solid var(--line);border-radius:14px;
+    background:var(--card2);font-weight:900;font-size:1.02rem;
+    box-shadow:4px 4px 0 var(--shadow);transition:transform .1s ease;
+  }
+  .btn-copy:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+  .btn-reset{
+    min-height:52px;padding:0 20px;border:2.5px solid var(--line);border-radius:14px;
+    background:var(--card2);font-weight:800;
+  }
+  .copied{text-align:center;font-weight:800;color:var(--teal);min-height:1.5em;margin:10px 0 0}
+
+  footer{
+    text-align:center;color:var(--muted);font-weight:600;font-size:.9rem;
+    margin-top:34px;line-height:1.7;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">המכון הלאומי למדע מדויק</span>
+    <div class="title-row">
+      <img class="logo" src="assets/logo.webp" width="480" height="480"
+           alt="לוגו המחשבון: איש שמן קריח עם מדליית זהב ומחשבון, עומד על משקל">
+      <div class="title-text">
+        <h1>כמה <span class="hl">שמן</span> אתה באמת?</h1>
+        <p class="sub">ענה על 4 שאלות וקבל תעודה משנת חיים!</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="scorebar" aria-live="polite">
+    <div>
+      <div class="lbl" id="barLbl">הציון שלך כרגע:</div>
+      <div class="tier" id="barTier">עדיין לא התחלנו</div>
+    </div>
+    <div><span class="num" id="barNum">0</span> <span class="pts">נק׳</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="stack">
+
+      <!-- 1: age periods -->
+      <section class="card" aria-labelledby="h-ages">
+        <div class="step-head">
+          <span class="step-no" aria-hidden="true">1</span>
+          <h2 id="h-ages">מתי היית שמן?</h2>
+        </div>
+        <p class="hint">אפשר לסמן כמה תקופות — הנקודות מצטברות. ותק זה ותק.</p>
+        <div class="opts two" id="ages">
+          <button type="button" class="opt" data-points="15" data-label="שמן בגיל 0–13" aria-pressed="false">
+            <span>גיל <span dir="ltr">0–13</span><small>שמן מהגן</small></span><span class="p">+15</span>
+          </button>
+          <button type="button" class="opt" data-points="13" data-label="שמן בגיל 14–17" aria-pressed="false">
+            <span>גיל <span dir="ltr">14–17</span><small>שמן בבצפר</small></span><span class="p">+13</span>
+          </button>
+          <button type="button" class="opt" data-points="10" data-label="שמן בגיל 18–39" aria-pressed="false">
+            <span>גיל <span dir="ltr">18–39</span><small>שמן בבגרות</small></span><span class="p">+10</span>
+          </button>
+          <button type="button" class="opt" data-points="7" data-label="שמן בגיל 40+" aria-pressed="false">
+            <span>גיל <span dir="ltr">40+</span><small>שמן עם ניסיון חיים</small></span><span class="p">+7</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2: BMI from data -->
+      <section class="card" aria-labelledby="h-bmi" id="bmiSection">
+        <div class="step-head">
+          <span class="step-no" aria-hidden="true">2</span>
+          <h2 id="h-bmi">ה־BMI שלך היום</h2>
+        </div>
+        <div class="bmi-grid">
+          <label class="field">גיל (שנים)
+            <input type="text" id="ageYears" inputmode="none" readonly autocomplete="off" data-label="גיל" data-unit="שנים" placeholder="—">
+          </label>
+          <div>
+            <span class="field-lbl" id="sexLbl">מין</span>
+            <div class="sex-opts" role="group" aria-labelledby="sexLbl">
+              <button type="button" class="sex-btn" id="sexMale" aria-pressed="false">זכר</button>
+              <button type="button" class="sex-btn" id="sexFemale" aria-pressed="false">נקבה</button>
+            </div>
+          </div>
+          <label class="field">גובה (ס״מ)
+            <input type="text" id="heightCm" inputmode="none" readonly autocomplete="off" data-label="גובה" data-unit="ס״מ" placeholder="—">
+          </label>
+          <label class="field">משקל (ק״ג)
+            <input type="text" id="weightKg" inputmode="none" readonly autocomplete="off" data-label="משקל" data-unit="ק״ג" placeholder="—">
+          </label>
+        </div>
+
+        <div class="keypad" id="keypad" hidden role="dialog" aria-modal="true" aria-labelledby="keypadLabel">
+          <div class="keypad-card" id="keypadCard" tabindex="-1">
+            <div class="keypad-head">
+              <span class="keypad-label" id="keypadLabel">גיל</span>
+              <button type="button" class="keypad-close" id="keypadClose" aria-label="סגירה">×</button>
+            </div>
+            <div class="keypad-value" aria-live="polite">
+              <span class="v" id="keypadValue">—</span><span class="u" id="keypadUnit"></span>
+            </div>
+            <div class="keypad-grid" id="keypadGrid"></div>
+            <div class="keypad-actions" id="keypadActions">
+              <button type="button" id="keypadClear">נקה</button>
+              <button type="button" id="keypadNext">הבא</button>
+              <button type="button" id="keypadConfirm">אישור</button>
+            </div>
+          </div>
+        </div>
+        <div class="bmi-result" id="bmiResult" aria-live="polite">BMI —</div>
+      </section>
+
+      <!-- 3: broken diets slider -->
+      <section class="card" aria-labelledby="h-diets">
+        <div class="step-head">
+          <span class="step-no" aria-hidden="true">3</span>
+          <h2 id="h-diets">כמה פעמים בחייך שברת דיאטה שנמשכה בין חודש לשנה?</h2>
+        </div>
+        <p class="hint">כמו אפס מאופס. הפעם הראשונה שווה 10 נקודות, כל שבירה נוספת עוד 3 — עד 10 שבירות, לא נקודה מעבר.</p>
+        <div class="slider-top">
+          <span class="n" id="dietNum">0</span>
+          <span class="u">דיאטות שנשברו</span>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="diet-slider" id="dietSlider" min="0" max="10" step="1" value="0" inputmode="none"
+                 aria-label="מספר הדיאטות שנשברו, מ־0 עד 10">
+          <div class="slider-ticks" aria-hidden="true">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+        </div>
+        <p class="step-pts" id="dietPts">אף שבירה? מרשים. <b>0 נק׳</b></p>
+      </section>
+
+      <!-- 4: kept it off -->
+      <section class="card" aria-labelledby="h-kept">
+        <div class="step-head">
+          <span class="step-no" aria-hidden="true">4</span>
+          <h2 id="h-kept">כמה פעמים בחייך שמרת על משקל תקין מעל לשנה?</h2>
+        </div>
+        <div class="kept-single">
+          <div class="kept-controls">
+            <span class="stepper">
+              <button type="button" class="step-btn" data-delta="-1" aria-label="הפחת פעם אחת" disabled>−</button>
+              <span class="step-num" id="keptNum">0</span>
+              <button type="button" class="step-btn" data-delta="1" aria-label="הוסף פעם אחת">+</button>
+            </span>
+            <span class="kept-total" id="keptTotal">0 נק׳</span>
+          </div>
+          <p class="kept-note">כל פעם שהצלחת לשמור, אצלנו הפסדת 15 נקודות יא רזה.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 5: result certificate -->
+    <div class="result-col">
+      <div class="cert" id="result">
+        <div class="cert-inner">
+          <h2 class="cert-title">תוצאות הבדיקה</h2>
+          <div class="big" id="bigNum">0</div>
+          <p class="big-unit">נקודות שומן</p>
+
+          <div class="verdict">
+            <div class="title" id="verdictTitle">אתה רזה ובלתי נסבל</div>
+          </div>
+
+          <div class="rank-line">
+            <span class="medal" id="medalIcon" aria-hidden="true">5</span>
+            <span id="rankText">דורגת במקום החמישי</span>
+          </div>
+
+          <div class="scale" aria-hidden="true">
+            <div class="scale-track">
+              <div class="scale-marker" id="marker" style="right:0%"></div>
+            </div>
+            <div class="scale-labels">
+              <span>0</span><span>15</span><span>30</span><span>60</span><span>90</span><span>100</span>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <h3>פירוט החישוב</h3>
+            <div id="rows"></div>
+          </div>
+
+          <!-- selfie ID card -->
+          <div class="selfie">
+            <h3>צלם סלפי וקבל תעודה</h3>
+            <button type="button" class="btn-name" id="nameBtn">איך אתה קורא לעצמך?</button>
+            <div class="selfie-btns">
+              <button type="button" class="btn-selfie" id="selfieBtn">צלם סלפי לתעודה</button>
+              <button type="button" class="btn-upload" id="uploadBtn">או בחר תמונה קיימת</button>
+            </div>
+            <input type="file" id="selfieInput" accept="image/*" capture="user" class="sr-only" aria-label="צילום סלפי">
+            <input type="file" id="uploadInput" accept="image/*" class="sr-only" aria-label="בחירת תמונה קיימת">
+
+            <div class="id-preview" id="idPreview">
+              <img id="idImg" alt="תעודת שמן">
+              <div class="id-actions">
+                <button type="button" class="btn-whatsapp" id="whatsappBtn">שלח את התעודה בוואטסאפ</button>
+              </div>
+            </div>
+            <p class="selfie-msg" id="selfieMsg" aria-live="polite"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-reset" id="resetBtn">איפוס</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    הכל בצחוק, אל תהיה כבד. יותר ממה שאתה יא שמן.<br>
+    הציון המרבי האפשרי: 100 נקודות. מעבר לזה — זה כבר לא מצחיק.
+  </footer>
+</div>
+
+<div class="name-overlay" id="nameOverlay" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+  <div class="box">
+    <h3 id="nameTitle">איך אתה קורא לעצמך?</h3>
+    <p class="name-hint">מילה אחת, עד 10 תווים צמודים בלי רווחים. אפשר גם סימנים אחרים.</p>
+    <input type="text" id="nameInput" maxlength="10" autocomplete="off" autocapitalize="off"
+           spellcheck="false" enterkeyhint="done" aria-label="השם שלך">
+    <p class="name-preview" id="namePreview" aria-live="polite"></p>
+    <div class="name-actions">
+      <button type="button" id="nameConfirm">אישור</button>
+      <button type="button" id="nameCancel">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div class="img-overlay" id="imgOverlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="box">
+    <h3 id="overlayTitle">התעודה שלך</h3>
+    <img id="overlayImg" alt="תעודת שמן">
+    <p id="overlayText"></p>
+    <div class="overlay-actions">
+      <a class="btn-overlay" id="overlayDownload" href="#" download="teudat-shamen.png">הורד את קובץ התמונה</a>
+      <button type="button" class="btn-overlay" id="overlayClose">סגירה</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- verdict tiers (exact wording requested) ---------- */
+  function verdictFor(score, female){
+    if (score <= 15)  return female ? "את רזה ובלתי נסבלת"        : "אתה רזה ובלתי נסבל";
+    if (score <= 30) return female ? "את שמנמנה בקושי"           : "אתה שמנמן בקושי";
+    if (score <= 60) return "התקבלת לאגודת השמנים";
+    if (score <= 90) return female ? "את מצטיינת בלהיות שמנה!"   : "אתה מצטיין בלהיות שמן!";
+    return "יא אוביס, אתה צריך להיבדק זה כבר לא מצחיק...";
+  }
+
+  /* Place 1 is the highest (fattest), place 5 the lowest.
+     Medals by place: 1 gold, 2 silver, 3 bronze, 4 iron, 5 wood —
+     bigger and nobler the higher the place. */
+  function rankFor(score){
+    if (score >= 91) return 1;
+    if (score >= 61) return 2;
+    if (score >= 31) return 3;
+    if (score >= 16) return 4;
+    return 5;
+  }
+  var RANK_WORDS = ["הראשון", "השני", "השלישי", "הרביעי", "החמישי"];
+  var MEDALS = [
+    { color:"#ffd94d", page:62, card:49 }, /* 1 · זהב */
+    { color:"#c7ccd1", page:54, card:43 }, /* 2 · כסף */
+    { color:"#cd7f32", page:48, card:38 }, /* 3 · ארד */
+    { color:"#7d838a", page:44, card:34 }, /* 4 · ברזל */
+    { color:"#9c6b43", page:40, card:30 }  /* 5 · עץ */
+  ];
+
+  /* ---------- state ---------- */
+  var ageBtns  = Array.prototype.slice.call(document.querySelectorAll("#ages .opt"));
+  var keptTimes = 0; /* times kept a normal weight for over a year, 0-5 */
+  var diets = 0;
+  var sex = null; /* "male" | "female" | null */
+
+  var barNum = document.getElementById("barNum");
+  var barTier = document.getElementById("barTier");
+  var bigNum = document.getElementById("bigNum");
+  var verdictTitle = document.getElementById("verdictTitle");
+  var medalIcon = document.getElementById("medalIcon");
+  var rankText = document.getElementById("rankText");
+  var keptNum = document.getElementById("keptNum");
+  var keptTotal = document.getElementById("keptTotal");
+  var stepBtns = Array.prototype.slice.call(document.querySelectorAll(".step-btn"));
+  var marker = document.getElementById("marker");
+  var rowsEl = document.getElementById("rows");
+  var dietNum = document.getElementById("dietNum");
+  var dietPts = document.getElementById("dietPts");
+  var dietSlider = document.getElementById("dietSlider");
+  var bmiResult = document.getElementById("bmiResult");
+  var ageInput = document.getElementById("ageYears");
+  var heightInput = document.getElementById("heightCm");
+  var weightInput = document.getElementById("weightKg");
+  var sexMale = document.getElementById("sexMale");
+  var sexFemale = document.getElementById("sexFemale");
+
+  var displayed = 0, animId = null;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function animateNumber(to){
+    if (reduceMotion){ displayed = to; renderNums(); return; }
+    if (animId) cancelAnimationFrame(animId);
+    var from = displayed, start = null, dur = 450;
+    function frame(ts){
+      if (!start) start = ts;
+      var t = Math.min(1,(ts-start)/dur);
+      var eased = 1 - Math.pow(1-t,3);
+      displayed = Math.round(from + (to-from)*eased);
+      renderNums();
+      if (t<1) animId = requestAnimationFrame(frame);
+      else { displayed = to; renderNums(); animId = null; }
+    }
+    animId = requestAnimationFrame(frame);
+  }
+  function renderNums(){
+    barNum.textContent = displayed;
+    bigNum.textContent = displayed;
+  }
+
+  function dietPoints(){ return diets===0 ? 0 : 10 + 3*(diets-1); }
+
+  /* ---------- BMI: computed only from filled data, never pre-selected ---------- */
+  function readBmi(){
+    var age = parseFloat(ageInput.value);
+    var h = parseFloat(heightInput.value);
+    var w = parseFloat(weightInput.value);
+    var missing = [];
+    if (!ageInput.value || isNaN(age)) missing.push("גיל");
+    if (!sex) missing.push("מין");
+    if (!heightInput.value || isNaN(h)) missing.push("גובה");
+    if (!weightInput.value || isNaN(w)) missing.push("משקל");
+    if (missing.length) return { ready:false, missing:missing };
+
+    var invalid = [];
+    if (age < 5 || age > 120) invalid.push("גיל בין 5 ל־120");
+    if (h < 80 || h > 250) invalid.push("גובה בין 80 ל־250 ס״מ");
+    if (w < 25 || w > 400) invalid.push("משקל בין 25 ל־400 ק״ג");
+    if (invalid.length) return { ready:false, invalid:invalid };
+
+    var bmi = w / Math.pow(h/100, 2);
+    var cat, pts;
+    if (bmi < 18.5){ cat = "מתחת למשקל תקין"; pts = 0; }
+    else if (bmi < 25){ cat = "תקין"; pts = 0; }
+    else if (bmi < 30){ cat = "עודף משקל (Overweight)"; pts = 6; }
+    else if (bmi < 40){ cat = "השמנה (Obese)"; pts = 12; }
+    else { cat = "השמנה חולנית (Morbidly Obese)"; pts = 18; }
+
+    return { ready:true, age:age, sex:sex, height:h, weight:w,
+             bmi:bmi, bmiText:bmi.toFixed(1), category:cat, points:pts };
+  }
+
+  function compute(){
+    var rows = [], total = 0;
+    ageBtns.forEach(function(b){
+      var on = b.getAttribute("aria-pressed")==="true";
+      var pts = on ? +b.dataset.points : 0;
+      total += pts;
+      rows.push({label:b.dataset.label, pts:pts});
+    });
+
+    var bmi = readBmi();
+    if (bmi.ready){
+      total += bmi.points;
+      rows.push({label:"BMI נוכחי " + bmi.bmiText + " — " + bmi.category, pts:bmi.points});
+    } else {
+      rows.push({label:"BMI נוכחי — ממתין למילוי נתונים", pts:null, pending:true});
+    }
+
+    var dp = dietPoints();
+    total += dp;
+    rows.push({
+      label: diets===0 ? "דיאטות שנשברו (חודש עד שנה): 0"
+                       : "דיאטות שנשברו (חודש עד שנה): " + diets +
+                         (diets>1 ? " (10 + " + (diets-1) + "×3)" : ""),
+      pts: dp
+    });
+
+    if (keptTimes > 0){
+      total += -15 * keptTimes;
+      rows.push({label:"שמרת על משקל תקין מעל לשנה ×" + keptTimes, pts:-15 * keptTimes});
+    } else {
+      rows.push({label:"שמירה על משקל תקין מעל לשנה: אף פעם", pts:0});
+    }
+
+    return { total:total, rows:rows, bmi:bmi, complete:bmi.ready };
+  }
+
+  function fmt(pts){
+    if (pts>0) return "+"+pts;
+    if (pts<0) return "−"+Math.abs(pts);
+    return "0";
+  }
+
+  function renderBmiBox(bmi){
+    if (!bmi.ready){
+      bmiResult.className = "bmi-result";
+      bmiResult.textContent = "BMI —";
+      return;
+    }
+    bmiResult.className = "bmi-result ready";
+    bmiResult.innerHTML =
+      "<span class=\"bmi-big\">BMI " + bmi.bmiText + "</span> · " +
+      "<b>" + bmi.category + "</b> · <span class=\"bmi-pts\">" +
+      fmt(bmi.points) + " נק׳</span>";
+  }
+
+  function paintSlider(){
+    var pct = diets * 10;
+    dietSlider.style.background =
+      "linear-gradient(to left, var(--accent) " + pct + "%, var(--bar-track) " + pct + "%)";
+  }
+
+  var lastResult = null;
+
+  function update(){
+    var r = compute();
+    lastResult = r;
+    var female = sex === "female";
+    var verdict = verdictFor(r.total, female);
+    animateNumber(r.total);
+    barTier.textContent = verdict;
+    verdictTitle.textContent = verdict;
+    var rank = rankFor(r.total);
+    rankText.textContent = "דורגת במקום " + RANK_WORDS[rank-1];
+    medalIcon.textContent = rank;
+    medalIcon.style.width = MEDALS[rank-1].page + "px";
+    medalIcon.style.height = MEDALS[rank-1].page + "px";
+    medalIcon.style.fontSize = (1.6 - rank * 0.14) + "rem";
+    medalIcon.style.background = MEDALS[rank-1].color;
+    keptNum.textContent = keptTimes;
+    keptTotal.textContent = keptTimes ? "−" + (15 * keptTimes) + " נק׳" : "0 נק׳";
+    stepBtns.forEach(function(b){
+      b.disabled = (+b.dataset.delta < 0 && keptTimes <= 0) ||
+                   (+b.dataset.delta > 0 && keptTimes >= 5);
+    });
+    renderBmiBox(r.bmi);
+
+    var pct = Math.max(0, Math.min(100, r.total));
+    marker.style.right = pct + "%";
+
+    var html = "";
+    r.rows.forEach(function(row){
+      var cls = "brow" + (row.pending ? " pending" : (row.pts===0 ? " zero" : ""));
+      var val = row.pending ? "?" : fmt(row.pts);
+      html += '<div class="' + cls + '">' +
+                "<span>" + row.label.replace(/(\d+–\d+)/g, '<span dir="ltr">$1</span>') + "</span>" +
+                '<span class="v' + (row.pts<0 ? " neg" : "") + '">' + val + "</span>" +
+              "</div>";
+    });
+    html += '<div class="brow total"><span>סך הכול</span>' +
+            '<span class="v">' + r.total + " נק׳</span></div>";
+    rowsEl.innerHTML = html;
+
+    dietNum.textContent = diets;
+    paintSlider();
+    if (diets===0){
+      dietPts.innerHTML = "אף שבירה? מרשים. <b>0 נק׳</b>";
+    } else if (diets===1){
+      dietPts.innerHTML = "שבירה אחת = <b>+10 נק׳</b>";
+    } else if (diets===10){
+      dietPts.innerHTML = "10 שבירות = <b>+37 נק׳</b> — זה המקסימום, לא נקודה מעבר.";
+    } else {
+      dietPts.innerHTML = "10 על הראשונה + 3×" + (diets-1) + " על הנוספות = <b>+" + dietPoints() + " נק׳</b>";
+    }
+
+    /* keep an already-made ID card in sync with the answers */
+    if (pixelCanvas){
+      if (r.complete){ generateIdCard(r); }
+      else {
+        idPreview.classList.remove("show");
+        selfieMsg.textContent = "התעודה תחכה עד שנתוני ה־BMI יהיו מלאים — ואז היא תתעדכן לבד.";
+      }
+    }
+    return r;
+  }
+
+  /* ---------- age toggles ---------- */
+  ageBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true" ? "false" : "true");
+      update();
+    });
+  });
+
+  /* ---------- kept-weight counter (0-5 times, -15 each) ---------- */
+  stepBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      keptTimes = Math.max(0, Math.min(5, keptTimes + (+b.dataset.delta)));
+      update();
+    });
+  });
+
+  /* ---------- BMI inputs + floating keypad window ----------
+     Fields are readonly with inputmode="none", so the phone keyboard
+     never opens. Tapping a field floats this keypad window over the
+     page — always fully visible, whichever field was tapped — and the
+     אישור button closes it once the number is in. */
+  var bmiFields = [ageInput, heightInput, weightInput];
+  var keypad = document.getElementById("keypad");
+  var keypadCard = document.getElementById("keypadCard");
+  var keypadGrid = document.getElementById("keypadGrid");
+  var keypadLabel = document.getElementById("keypadLabel");
+  var keypadValue = document.getElementById("keypadValue");
+  var keypadUnit = document.getElementById("keypadUnit");
+  var keypadActions = document.getElementById("keypadActions");
+  var keypadNext = document.getElementById("keypadNext");
+  var activeField = null;
+  function syncKeypad(){
+    if (!activeField) return;
+    keypadLabel.textContent = activeField.dataset.label;
+    keypadValue.textContent = activeField.value || "—";
+    keypadUnit.textContent = activeField.dataset.unit || "";
+    var isLast = bmiFields.indexOf(activeField) === bmiFields.length - 1;
+    keypadNext.hidden = isLast;
+    keypadActions.classList.toggle("no-next", isLast);
+  }
+  function openKeypad(field){
+    activeField = field;
+    bmiFields.forEach(function(f){ f.classList.toggle("active", f === field); });
+    keypad.hidden = false;
+    syncKeypad();
+    keypadCard.focus({ preventScroll:true });
+  }
+  function closeKeypad(){
+    if (activeField) activeField.blur();
+    activeField = null;
+    bmiFields.forEach(function(f){ f.classList.remove("active"); });
+    keypad.hidden = true;
+  }
+  document.getElementById("keypadClose").addEventListener("click", closeKeypad);
+  document.getElementById("keypadConfirm").addEventListener("click", closeKeypad);
+  document.getElementById("keypadClear").addEventListener("click", function(){ pressKey("clear"); });
+  keypadNext.addEventListener("click", function(){ pressKey("next"); });
+  keypad.addEventListener("click", function(e){
+    if (e.target === keypad) closeKeypad();
+  });
+  function pressKey(key){
+    if (!activeField) return;
+    var v = activeField.value;
+    if (key === "back"){ v = v.slice(0, -1); }
+    else if (key === "clear"){ v = ""; }
+    else if (key === "next"){
+      var i = bmiFields.indexOf(activeField);
+      if (i < bmiFields.length - 1) openKeypad(bmiFields[i + 1]);
+      else closeKeypad();
+      return;
+    }
+    else if (key === "."){
+      if (activeField === ageInput || v.indexOf(".") !== -1) return;
+      v = (v === "" ? "0" : v) + ".";
+    }
+    else {
+      if (v.replace(".", "").length >= 5) return;
+      v = (v === "0" ? "" : v) + key;
+    }
+    activeField.value = v;
+    syncKeypad();
+    update();
+  }
+  ["1","2","3","4","5","6","7","8","9",".","0","back"].forEach(function(key){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "key";
+    b.textContent = key === "back" ? "⌫" : key;
+    b.setAttribute("aria-label", key === "back" ? "מחיקה" : key);
+    b.addEventListener("click", function(){ pressKey(key); });
+    keypadGrid.appendChild(b);
+  });
+  bmiFields.forEach(function(inp){
+    inp.addEventListener("click", function(){ openKeypad(inp); });
+    inp.addEventListener("focus", function(){ openKeypad(inp); });
+    /* physical keyboard still works on desktop */
+    inp.addEventListener("keydown", function(e){
+      if (/^[0-9.]$/.test(e.key)){ pressKey(e.key); e.preventDefault(); }
+      else if (e.key === "Backspace"){ pressKey("back"); e.preventDefault(); }
+      else if (e.key === "Enter"){ closeKeypad(); e.preventDefault(); }
+      else if (e.key === "Escape"){ closeKeypad(); }
+    });
+  });
+  function setSex(v){
+    sex = v;
+    sexMale.setAttribute("aria-pressed", v==="male" ? "true" : "false");
+    sexFemale.setAttribute("aria-pressed", v==="female" ? "true" : "false");
+    update();
+  }
+  sexMale.addEventListener("click", function(){ setSex("male"); });
+  sexFemale.addEventListener("click", function(){ setSex("female"); });
+
+  /* ---------- diet slider 0–10 ---------- */
+  dietSlider.addEventListener("input", function(){
+    diets = Math.max(0, Math.min(10, parseInt(dietSlider.value, 10) || 0));
+    update();
+  });
+  /* the slider is enough on its own: touching it closes any open
+     keyboard instead of summoning one */
+  function closeKeyboard(){
+    if (document.activeElement && document.activeElement !== dietSlider){
+      document.activeElement.blur();
+    }
+  }
+  dietSlider.addEventListener("pointerdown", closeKeyboard);
+  dietSlider.addEventListener("touchstart", closeKeyboard, { passive:true });
+  dietSlider.addEventListener("pointerup", function(){ dietSlider.blur(); });
+  dietSlider.addEventListener("touchend", function(){ dietSlider.blur(); });
+
+  /* ---------- selfie → pixelated 16-color filter → ID card PNG (keeps pixels sharp) ---------- */
+  var selfieBtn = document.getElementById("selfieBtn");
+  var uploadBtn = document.getElementById("uploadBtn");
+  var selfieInput = document.getElementById("selfieInput");
+  var uploadInput = document.getElementById("uploadInput");
+  var idPreview = document.getElementById("idPreview");
+  var idImg = document.getElementById("idImg");
+  var whatsappBtn = document.getElementById("whatsappBtn");
+  var selfieMsg = document.getElementById("selfieMsg");
+  var imgOverlay = document.getElementById("imgOverlay");
+  var overlayImg = document.getElementById("overlayImg");
+  var overlayTitle = document.getElementById("overlayTitle");
+  var overlayText = document.getElementById("overlayText");
+  var overlayClose = document.getElementById("overlayClose");
+
+  var displayName = "";     /* one word, up to 10 chars; printed under the photo + "השמן" */
+  var pixelCanvas = null;   /* pixelated 16-color portrait, cached */
+  var idBlob = null;
+  var idFile = null;
+  var idUrl = null;
+  var idGenToken = 0;
+
+  /* ---------- name: "איך אתה קורא לעצמך?" ----------
+     One word of up to 10 attached characters (other characters allowed,
+     no spaces). Under the photo on the certificate it is printed with
+     "השמן" after it — e.g. אוהד השמן. */
+  var nameBtn = document.getElementById("nameBtn");
+  var nameOverlay = document.getElementById("nameOverlay");
+  var nameInput = document.getElementById("nameInput");
+  var namePreview = document.getElementById("namePreview");
+  function cleanName(v){
+    return Array.from(String(v).replace(/\s+/g, "")).slice(0, 10).join("");
+  }
+  function syncNamePreview(){
+    var v = cleanName(nameInput.value);
+    namePreview.textContent = v ? "בתעודה יופיע: " + v + " השמן" : "";
+  }
+  function syncNameBtn(){
+    nameBtn.innerHTML = displayName
+      ? 'איך אתה קורא לעצמך? <span class="chosen">' +
+        displayName.replace(/&/g,"&amp;").replace(/</g,"&lt;") + " השמן</span>"
+      : "איך אתה קורא לעצמך?";
+  }
+  function openName(){
+    nameInput.value = displayName;
+    syncNamePreview();
+    nameOverlay.classList.add("show");
+    nameInput.focus();
+  }
+  function closeName(){ nameOverlay.classList.remove("show"); }
+  nameBtn.addEventListener("click", openName);
+  document.getElementById("nameCancel").addEventListener("click", closeName);
+  nameOverlay.addEventListener("click", function(e){
+    if (e.target === nameOverlay) closeName();
+  });
+  nameInput.addEventListener("input", function(){
+    var cleaned = cleanName(nameInput.value);
+    if (cleaned !== nameInput.value) nameInput.value = cleaned;
+    syncNamePreview();
+  });
+  nameInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); confirmName(); }
+  });
+  function confirmName(){
+    displayName = cleanName(nameInput.value);
+    syncNameBtn();
+    closeName();
+    /* an already-made certificate picks the name up immediately */
+    if (pixelCanvas && lastResult && lastResult.complete) generateIdCard(lastResult);
+  }
+  document.getElementById("nameConfirm").addEventListener("click", confirmName);
+
+  /* Selfie straight to the phone camera: the file input carries
+     capture="user", so tapping the button opens the camera app
+     directly, pointed at the photographer's face. */
+  selfieBtn.addEventListener("click", function(){ selfieInput.click(); });
+  uploadBtn.addEventListener("click", function(){ uploadInput.click(); });
+  selfieInput.addEventListener("change", function(){ handlePhoto(selfieInput); });
+  uploadInput.addEventListener("change", function(){ handlePhoto(uploadInput); });
+
+  function processSource(source){
+    selfieMsg.textContent = "מכין את התעודה…";
+    try {
+      pixelCanvas = pixelify(source);
+    } catch(e){
+      selfieMsg.textContent = "משהו השתבש בעיבוד התמונה. נסו תמונה אחרת.";
+      return;
+    }
+    var r = lastResult || compute();
+    if (!r.complete){
+      idPreview.classList.remove("show");
+      selfieMsg.textContent = "הסלפי מוכן! עכשיו מלאו את נתוני ה־BMI בחלק 2 — והתעודה תופק מיד.";
+      document.getElementById("bmiSection").scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth", block:"center"
+      });
+      return;
+    }
+    generateIdCard(r);
+    selfieMsg.textContent = "התעודה מוכנה! לחצו על הכפתור כדי לשלוח את התמונה בוואטסאפ.";
+    idPreview.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"center" });
+  }
+
+  function handlePhoto(input){
+    var file = input.files && input.files[0];
+    input.value = "";
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(url);
+      processSource(img);
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      selfieMsg.textContent = "לא הצלחנו לקרוא את התמונה הזו. נסו תמונה אחרת.";
+    };
+    img.src = url;
+  }
+
+  /* Selfie filter, all on-device: pixelate the portrait onto a very
+     coarse 28x28 grid (far fewer pixels) and quantize it to a palette
+     of exactly 16 colors
+     (median-cut), with a saturation boost so it reads colorful and
+     retro. The photo itself stays recognizable — no redraw. */
+  function pixelify(img){
+    var S = 640, G = 28, COLORS = 16, N = G * G;
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    var side = Math.min(iw, ih);
+    var sx = (iw - side) / 2;
+    var sy = Math.max(0, (ih - side) / 3);
+
+    /* Pixelate: shrink the square crop to the coarse grid. */
+    var small = document.createElement("canvas");
+    small.width = G; small.height = G;
+    var sctx = small.getContext("2d");
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = "high";
+    sctx.drawImage(img, sx, sy, side, side, 0, 0, G, G);
+
+    var data = sctx.getImageData(0, 0, G, G);
+    var px = data.data;
+    var pixels = [];
+    for (var i = 0; i < N; i++){
+      var r = px[i*4], g = px[i*4+1], b = px[i*4+2];
+      /* colorful: push saturation and a touch of contrast */
+      var avg = (r + g + b) / 3;
+      r = Math.max(0, Math.min(255, 128 + (avg + (r - avg) * 1.45 - 128) * 1.06));
+      g = Math.max(0, Math.min(255, 128 + (avg + (g - avg) * 1.45 - 128) * 1.06));
+      b = Math.max(0, Math.min(255, 128 + (avg + (b - avg) * 1.45 - 128) * 1.06));
+      pixels.push([r, g, b]);
+    }
+
+    /* Median-cut: split the color box with the widest channel range at
+       its median, again and again, until there are 16 boxes. Each box's
+       average becomes one palette color. */
+    var boxes = [pixels.map(function(_, idx){ return idx; })];
+    function boxRange(box){
+      var mn = [255, 255, 255], mx = [0, 0, 0];
+      box.forEach(function(idx){
+        for (var ch = 0; ch < 3; ch++){
+          if (pixels[idx][ch] < mn[ch]) mn[ch] = pixels[idx][ch];
+          if (pixels[idx][ch] > mx[ch]) mx[ch] = pixels[idx][ch];
+        }
+      });
+      var ranges = [mx[0]-mn[0], mx[1]-mn[1], mx[2]-mn[2]];
+      var chMax = ranges.indexOf(Math.max(ranges[0], ranges[1], ranges[2]));
+      return { range: ranges[chMax], channel: chMax };
+    }
+    while (boxes.length < COLORS){
+      var bestBox = -1, bestInfo = null;
+      boxes.forEach(function(box, bi){
+        if (box.length < 2) return;
+        var info = boxRange(box);
+        if (!bestInfo || info.range > bestInfo.range){ bestBox = bi; bestInfo = info; }
+      });
+      if (bestBox === -1 || bestInfo.range === 0) break;
+      var ch = bestInfo.channel;
+      var sorted = boxes[bestBox].slice().sort(function(a, b2){
+        return pixels[a][ch] - pixels[b2][ch];
+      });
+      var mid = Math.floor(sorted.length / 2);
+      boxes.splice(bestBox, 1, sorted.slice(0, mid), sorted.slice(mid));
+    }
+    var palette = boxes.map(function(box){
+      var sum = [0, 0, 0];
+      box.forEach(function(idx){
+        sum[0] += pixels[idx][0]; sum[1] += pixels[idx][1]; sum[2] += pixels[idx][2];
+      });
+      return [Math.round(sum[0]/box.length),
+              Math.round(sum[1]/box.length),
+              Math.round(sum[2]/box.length)];
+    });
+
+    /* Nudge near-identical box averages apart so the palette really
+       holds 16 distinct colors. */
+    var seen = {};
+    palette = palette.map(function(col){
+      var c = col.slice(), key = c.join(","), tries = 0;
+      while (seen[key] && tries < 40){
+        var ch = tries % 3;
+        c[ch] = c[ch] > 250 ? c[ch] - 5 : c[ch] + 5;
+        key = c.join(",");
+        tries++;
+      }
+      seen[key] = 1;
+      return c;
+    });
+
+    /* Every pixel takes its own box's palette color, so all 16 colors
+       stay in use: exactly 16 colors in the finished portrait. */
+    boxes.forEach(function(box, bi){
+      box.forEach(function(idx){
+        px[idx*4] = palette[bi][0];
+        px[idx*4+1] = palette[bi][1];
+        px[idx*4+2] = palette[bi][2];
+        px[idx*4+3] = 255;
+      });
+    });
+    sctx.putImageData(data, 0, 0);
+
+    /* Blow the grid back up with hard square pixels, no smoothing. */
+    var c = document.createElement("canvas");
+    c.width = S; c.height = S;
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(small, 0, 0, S, S);
+    return c;
+  }
+
+  function roundRect(ctx, x, y, w, h, rad){
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxWidth){
+    var words = text.split(" ");
+    var lines = [], line = "";
+    words.forEach(function(word){
+      var test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line){
+        lines.push(line); line = word;
+      } else line = test;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawMedal(ctx, cx, cy, rank){
+    var INK = "#1c1710";
+    var rad = MEDALS[rank-1].card;
+    /* ribbons */
+    ctx.save();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineJoin = "round";
+    ctx.fillStyle = "#e4572e";
+    ctx.beginPath();
+    ctx.moveTo(cx - rad*0.62, cy - rad*0.55);
+    ctx.lineTo(cx - rad*0.95, cy - rad - 40);
+    ctx.lineTo(cx - rad*0.18, cy - rad - 40);
+    ctx.lineTo(cx - rad*0.05, cy - rad*0.72);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#147d74";
+    ctx.beginPath();
+    ctx.moveTo(cx + rad*0.62, cy - rad*0.55);
+    ctx.lineTo(cx + rad*0.95, cy - rad - 40);
+    ctx.lineTo(cx + rad*0.18, cy - rad - 40);
+    ctx.lineTo(cx + rad*0.05, cy - rad*0.72);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* disc: bigger and nobler the higher the place (1 = gold) */
+    if (rank === 1){
+      ctx.shadowColor = "rgba(245,197,24,.85)"; ctx.shadowBlur = 34;
+    }
+    ctx.fillStyle = MEDALS[rank-1].color;
+    ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "rgba(28,23,16,.45)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, rad - 11, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = "900 " + Math.round(rad * 1.15) + 'px "Heebo",sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.direction = "ltr";
+    ctx.fillText(String(rank), cx, cy + 3);
+    ctx.direction = "rtl"; ctx.textBaseline = "alphabetic";
+    ctx.restore();
+  }
+
+  function generateIdCard(r){
+    if (!pixelCanvas || !r.complete) return;
+    var token = ++idGenToken;
+    var draw = function(){
+      if (token !== idGenToken) return;
+      var W = 1200, H = 756;
+      var c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      var ctx = c.getContext("2d");
+      var INK = "#1c1710", YELLOW = "#f5c518", CREAM = "#fffdf4",
+          ACCENT = "#e4572e", MUTED = "#5c4d22", TEAL = "#147d74";
+      var DISPLAY = '"Yarden","Rubik Bubbles","Heebo",sans-serif';
+      var BODY = '"Heebo",sans-serif';
+
+      /* card body */
+      ctx.fillStyle = CREAM;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#e8d9a0"; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
+      roundRect(ctx, 30, 30, W-60, H-60, 28); ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* header band (yellow banner) */
+      ctx.save();
+      roundRect(ctx, 8, 8, W-16, 132, 40); ctx.clip();
+      ctx.fillStyle = YELLOW; ctx.fillRect(0, 0, W, 140);
+      ctx.restore();
+      ctx.strokeStyle = INK; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(8, 140); ctx.lineTo(W-8, 140); ctx.stroke();
+
+      /* black frame last, so it sits OVER the yellow banner */
+      ctx.strokeStyle = INK; ctx.lineWidth = 10;
+      roundRect(ctx, 8, 8, W-16, H-16, 40); ctx.stroke();
+
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      ctx.fillStyle = INK;
+      ctx.font = "64px " + DISPLAY;
+      ctx.fillText("תעודת שמן", W - 56, 82);
+      ctx.font = "700 30px " + BODY;
+      ctx.fillStyle = MUTED;
+      ctx.fillText("המכון הלאומי למדע מדויק", W - 56, 122);
+
+      /* chip, ID-card style */
+      ctx.fillStyle = "#e8d9a0";
+      ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      roundRect(ctx, 56, 44, 104, 76, 14); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(56, 82); ctx.lineTo(160, 82);
+      ctx.moveTo(108, 44); ctx.lineTo(108, 120);
+      ctx.stroke();
+
+      /* photo (right side, RTL) */
+      var px0 = W - 56 - 348, py0 = 176, pw = 348, ph = 430;
+      ctx.save();
+      roundRect(ctx, px0, py0, pw, ph, 18); ctx.clip();
+      /* crop the square pixel portrait to portrait, biased to the face;
+         no smoothing, so the big square pixels stay hard-edged */
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(pixelCanvas, 70, 0, 500, 640, px0, py0, pw, ph);
+      ctx.imageSmoothingEnabled = true;
+      ctx.restore();
+      ctx.strokeStyle = INK; ctx.lineWidth = 6;
+      roundRect(ctx, px0, py0, pw, ph, 18); ctx.stroke();
+
+      /* name under the photo: "<name> השמן" */
+      if (displayName){
+        var nameText = displayName + " השמן";
+        var nameSize = 52;
+        ctx.direction = "rtl";
+        ctx.textAlign = "center";
+        ctx.fillStyle = INK;
+        ctx.font = nameSize + "px " + DISPLAY;
+        while (ctx.measureText(nameText).width > pw - 8 && nameSize > 26){
+          nameSize -= 2;
+          ctx.font = nameSize + "px " + DISPLAY;
+        }
+        ctx.fillText(nameText, px0 + pw / 2, py0 + ph + 66);
+      }
+
+      /* details (left of photo, right-aligned RTL) */
+      var tx = px0 - 44;
+      ctx.textAlign = "right";
+      ctx.fillStyle = MUTED;
+      ctx.font = "800 32px " + BODY;
+      ctx.fillText("תוצאות הבדיקה", tx, 216);
+
+      ctx.fillStyle = INK;
+      ctx.font = "150px " + DISPLAY;
+      var scoreText = String(r.total);
+      ctx.fillText(scoreText, tx, 348);
+      var scoreW = ctx.measureText(scoreText).width;
+      ctx.fillStyle = ACCENT;
+      ctx.font = "44px " + DISPLAY;
+      ctx.fillText("נקודות שומן", tx - scoreW - 24, 348);
+
+      ctx.fillStyle = INK;
+      ctx.font = "52px " + DISPLAY;
+      var verdict = verdictFor(r.total, sex === "female");
+      var vLines = wrapText(ctx, verdict, tx - 64);
+      var vy = 428;
+      vLines.forEach(function(line){
+        ctx.fillText(line, tx, vy);
+        vy += 62;
+      });
+
+      /* rank in the index, with its medal beside it */
+      var rank = rankFor(r.total);
+      var rankCy = Math.min(632, Math.max(vy + 78, 592));
+      drawMedal(ctx, 678, rankCy, rank);
+      ctx.fillStyle = INK;
+      ctx.font = "46px " + DISPLAY;
+      ctx.textAlign = "right";
+      ctx.fillText("דורגת במקום " + RANK_WORDS[rank-1],
+                   678 - MEDALS[rank-1].card - 26, rankCy + 16);
+
+      /* footer: issue date only — no barcode */
+      var today = new Date();
+      var dateText = today.getDate() + "." + (today.getMonth()+1) + "." + today.getFullYear();
+      ctx.fillStyle = MUTED;
+      ctx.font = "600 26px " + BODY;
+      ctx.textAlign = "right";
+      ctx.direction = "rtl";
+      ctx.fillText("תאריך הנפקה: " + dateText, tx, H - 44);
+
+      c.toBlob(function(blob){
+        if (!blob || token !== idGenToken) return;
+        idBlob = blob;
+        try { idFile = new File([blob], "teudat-shamen.png", { type:"image/png" }); }
+        catch(e){ idFile = null; }
+        if (idUrl) URL.revokeObjectURL(idUrl);
+        idUrl = URL.createObjectURL(blob);
+        idImg.src = idUrl;
+        overlayImg.src = idUrl;
+        document.getElementById("overlayDownload").href = idUrl;
+        idPreview.classList.add("show");
+      }, "image/png");
+    };
+
+    if (document.fonts && document.fonts.load){
+      Promise.all([
+        document.fonts.load('64px "Yarden"'),
+        document.fonts.load('64px "Rubik Bubbles"'),
+        document.fonts.load('700 30px "Heebo"')
+      ]).then(draw, draw);
+    } else draw();
+  }
+
+  /* Sharing the certificate always means sharing the image file itself —
+     files only: no title, no text and no URL, so WhatsApp receives just
+     the picture, with no link attached. */
+  function currentIdFile(){
+    if (!idBlob) return null;
+    try { return new File([idBlob], "teudat-shamen.png", { type:"image/png" }); }
+    catch(e){ return idFile; }
+  }
+  function shareImage(){
+    var file = currentIdFile();
+    if (!file || !navigator.share) return null;
+    /* Attempt the share even when canShare() reports false: inside the
+       embedded frame this page runs in, Chrome may refuse file sharing
+       outright (the frame lacks the web-share permission), and some
+       browsers under-report in canShare. Either way the rejection is
+       caught and the fallback routes below take over. */
+    try {
+      return navigator.share({ files:[file] }); /* image only — no link, no text */
+    } catch(e){
+      return Promise.reject(e);
+    }
+  }
+  /* Full-screen view of the certificate: in Chrome a long press on the
+     image itself always offers save-to-gallery and share-to-WhatsApp,
+     even where programmatic downloads / file sharing are blocked. */
+  function showOverlay(mode){
+    if (!idBlob){
+      selfieMsg.textContent = "קודם צריך להפיק את התעודה עם סלפי.";
+      return;
+    }
+    overlayTitle.textContent = "שליחת התעודה בוואטסאפ";
+    overlayText.textContent =
+      "הדפדפן חסם את השיתוף הישיר מהדף הזה, אז הנה הדרך שעובדת: לחצו לחיצה ארוכה על התמונה, " +
+      "בחרו שיתוף תמונה, ואז וואטסאפ ואת איש הקשר. בכל מקרה נשלחת התמונה עצמה כקובץ, בלי קישור ובלי טקסט.";
+    imgOverlay.classList.add("show");
+    overlayClose.focus();
+  }
+  function hideOverlay(){ imgOverlay.classList.remove("show"); }
+  overlayClose.addEventListener("click", hideOverlay);
+  imgOverlay.addEventListener("click", function(e){
+    if (e.target === imgOverlay) hideOverlay();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ hideOverlay(); closeKeypad(); closeName(); }
+  });
+
+  /* WhatsApp: share the certificate image file itself, no text. Where
+     Chrome cannot share files from this page, fall back to the
+     full-screen image, whose long-press menu shares it to WhatsApp. */
+  whatsappBtn.addEventListener("click", function(){
+    if (!idBlob){
+      selfieMsg.textContent = "קודם צריך להפיק את התעודה עם סלפי.";
+      return;
+    }
+    var shared = shareImage();
+    if (shared){
+      shared.then(function(){
+        selfieMsg.textContent = "נשלח! עכשיו שיחזירו ציון משלהם.";
+      }).catch(function(err){
+        if (err && err.name === "AbortError") return;
+        showOverlay("whatsapp");
+      });
+      return;
+    }
+    showOverlay("whatsapp");
+  });
+
+
+  /* ---------- reset ---------- */
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    ageBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    keptTimes = 0;
+    diets = 0;
+    dietSlider.value = "0";
+    ageInput.value = ""; heightInput.value = ""; weightInput.value = "";
+    closeKeypad();
+    sex = null;
+    sexMale.setAttribute("aria-pressed","false");
+    sexFemale.setAttribute("aria-pressed","false");
+    displayName = "";
+    syncNameBtn();
+    closeName();
+    pixelCanvas = null;
+    idBlob = null;
+    idFile = null;
+    if (idUrl){ URL.revokeObjectURL(idUrl); idUrl = null; }
+    idImg.removeAttribute("src");
+    overlayImg.removeAttribute("src");
+    hideOverlay();
+    idPreview.classList.remove("show");
+    selfieMsg.textContent = "";
+    update();
+    window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
