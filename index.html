@@ -117,17 +117,19 @@
     box-decoration-break:clone;-webkit-box-decoration-break:clone;
   }
   @media (prefers-color-scheme: dark){ h1 .hl{background:#f5c518;color:#1c1710} }
-  /* subtitle: the whole sentence on one line, yellow like the שמן
-     highlight; dark pill behind it so the yellow stays readable
-     on the yellow page (and on the dark page in dark mode) */
+  /* subtitle: two lines, yellow like the שמן highlight; dark pill
+     behind them so the yellow stays readable on the yellow page
+     (and on the dark page in dark mode). The vw term keeps each
+     line whole on a phone screen while staying clearly legible. */
   .sub{
     width:max-content;max-width:100%;
-    margin:14px auto 0;padding:.48em .75em;border-radius:999px;
+    margin:14px auto 0;padding:.55em .8em;border-radius:26px;
     background:#1c1710;color:#f5c518;border:2px solid var(--line);
     box-shadow:3px 3px 0 var(--shadow);
-    font-weight:700;font-size:min(1.05rem,2.4vw);letter-spacing:-.01em;
-    line-height:1.35;white-space:nowrap;text-align:center;
+    font-weight:800;font-size:min(1.4rem,3.95vw);letter-spacing:-.01em;
+    line-height:1.45;text-align:center;
   }
+  .sub span{display:block;white-space:nowrap}
   /* logo integrated into the title row, beside the headline */
   .title-row{
     display:flex;align-items:center;justify-content:center;gap:20px;
@@ -210,6 +212,9 @@
     background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
   }
   .opt small{display:block;font-weight:500;font-size:.85rem;opacity:.75}
+  /* "מעולם לא הייתי שמן": full-width row under the four age periods */
+  .opt.never{grid-column:1/-1}
+  .opt.missing{outline:3px solid var(--accent);outline-offset:2px}
 
   /* ---------- BMI form ---------- */
   .bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -243,6 +248,8 @@
   .bmi-result .bmi-pts{font-weight:900;color:var(--accent)}
   .bmi-note{font-size:.88rem;font-weight:500;margin-top:6px}
   label.field input.active{outline:3px solid var(--teal);outline-offset:2px;background:var(--teal-soft)}
+  .req{color:var(--accent);font-weight:900}
+  label.field input.missing,.sex-btn.missing{outline:3px solid var(--accent);outline-offset:2px}
   /* Floating keypad window: fixed to the viewport, so it is always
      fully visible whichever BMI field was tapped. */
   .keypad{
@@ -438,7 +445,6 @@
   .brow:last-child{border-bottom:none}
   .brow .v{direction:ltr;unicode-bidi:isolate;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   .brow.zero{color:var(--muted);font-weight:500}
-  .brow.pending{color:var(--accent);font-weight:700}
   .brow .v.neg{color:var(--teal)}
   .brow.total{border-top:2.5px solid var(--line);margin-top:6px;padding-top:12px;font-size:1.1rem;font-weight:900}
 
@@ -491,6 +497,15 @@
   }
   @media (prefers-color-scheme: dark){ .btn-selfie,.btn-upload{color:#06231f} }
   .btn-selfie:active,.btn-upload:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+  .cert-placeholder{
+    margin-top:16px;border:2.5px dashed var(--bar-track);border-radius:14px;
+    padding:18px 16px;text-align:center;background:var(--card2);
+  }
+  .cert-placeholder[hidden]{display:none}
+  .cert-placeholder p{margin:0 0 12px;color:var(--ink);font-weight:800;max-width:none}
+  .cert-placeholder .btn-name{margin-bottom:0}
+  .name-preview.error{color:var(--accent)}
+  #nameInput.error{outline:3px solid var(--accent);outline-offset:2px}
   .id-preview{margin-top:16px;display:none}
   .id-preview.show{display:block}
   .id-preview img{
@@ -566,7 +581,7 @@
         <h1>כמה <span class="hl">שמן</span> אתה באמת?</h1>
       </div>
     </div>
-    <p class="sub">זה לא רק משקל, זה גם מצב נפשי. ענה על 4 שאלות וקבל תעודה שתשנה את חייך!</p>
+    <p class="sub"><span>זה לא רק משקל, זה גם מצב נפשי.</span><span>ענה על 4 שאלות וקבל תעודה שתשנה את חייך!</span></p>
   </header>
 
   <div class="scorebar" aria-live="polite">
@@ -581,12 +596,12 @@
     <div class="stack">
 
       <!-- 1: age periods -->
-      <section class="card" aria-labelledby="h-ages">
+      <section class="card" aria-labelledby="h-ages" id="agesSection">
         <div class="step-head">
           <span class="step-no" aria-hidden="true">1</span>
           <h2 id="h-ages">מתי היית שמן?</h2>
         </div>
-        <p class="hint">אפשר לסמן כמה תקופות — הנקודות מצטברות. ותק זה ותק.</p>
+        <p class="hint">חובה לתעודה: חייבים לבחור לפחות רובריקה אחת. אפשר לסמן כמה תקופות — הנקודות מצטברות. ותק זה ותק.</p>
         <div class="opts two" id="ages">
           <button type="button" class="opt" data-points="15" data-label="שמן בגיל 0–13" aria-pressed="false">
             <span>גיל <span dir="ltr">0–13</span><small>שמן מהגן</small></span><span class="p">+15</span>
@@ -600,6 +615,9 @@
           <button type="button" class="opt" data-points="7" data-label="שמן בגיל 40+" aria-pressed="false">
             <span>גיל <span dir="ltr">40+</span><small>שמן עם ניסיון חיים</small></span><span class="p">+7</span>
           </button>
+          <button type="button" class="opt never" id="neverBtn" data-points="0" data-label="מעולם לא הייתי שמן" aria-pressed="false">
+            <span>מעולם לא הייתי שמן<small>רזה מאז ומעולם</small></span><span class="p">0</span>
+          </button>
         </div>
       </section>
 
@@ -609,22 +627,23 @@
           <span class="step-no" aria-hidden="true">2</span>
           <h2 id="h-bmi">ה־BMI שלך היום</h2>
         </div>
+        <p class="hint">חובה לתעודה: יש למלא את כל השדות — גיל, מין, גובה ומשקל. בלי כולם לא תופק תעודה.</p>
         <div class="bmi-grid">
-          <label class="field">גיל (שנים)
-            <input type="text" id="ageYears" inputmode="none" readonly autocomplete="off" data-label="גיל" data-unit="שנים" placeholder="—">
+          <label class="field">גיל (שנים) <span class="req" aria-hidden="true">*</span>
+            <input type="text" id="ageYears" inputmode="none" readonly autocomplete="off" aria-required="true" data-label="גיל" data-unit="שנים" placeholder="—">
           </label>
           <div>
-            <span class="field-lbl" id="sexLbl">מין</span>
-            <div class="sex-opts" role="group" aria-labelledby="sexLbl">
+            <span class="field-lbl" id="sexLbl">מין <span class="req" aria-hidden="true">*</span></span>
+            <div class="sex-opts" role="group" aria-labelledby="sexLbl" aria-required="true">
               <button type="button" class="sex-btn" id="sexMale" aria-pressed="false">זכר</button>
               <button type="button" class="sex-btn" id="sexFemale" aria-pressed="false">נקבה</button>
             </div>
           </div>
-          <label class="field">גובה (ס״מ)
-            <input type="text" id="heightCm" inputmode="none" readonly autocomplete="off" data-label="גובה" data-unit="ס״מ" placeholder="—">
+          <label class="field">גובה (ס״מ) <span class="req" aria-hidden="true">*</span>
+            <input type="text" id="heightCm" inputmode="none" readonly autocomplete="off" aria-required="true" data-label="גובה" data-unit="ס״מ" placeholder="—">
           </label>
-          <label class="field">משקל (ק״ג)
-            <input type="text" id="weightKg" inputmode="none" readonly autocomplete="off" data-label="משקל" data-unit="ק״ג" placeholder="—">
+          <label class="field">משקל (ק״ג) <span class="req" aria-hidden="true">*</span>
+            <input type="text" id="weightKg" inputmode="none" readonly autocomplete="off" aria-required="true" data-label="משקל" data-unit="ק״ג" placeholder="—">
           </label>
         </div>
 
@@ -645,7 +664,7 @@
             </div>
           </div>
         </div>
-        <div class="bmi-result" id="bmiResult" aria-live="polite">BMI —</div>
+        <div class="bmi-result" id="bmiResult" aria-live="polite">BMI — חובה לתעודה: מלאו גיל, מין, גובה ומשקל.</div>
       </section>
 
       <!-- 3: broken diets slider -->
@@ -724,14 +743,20 @@
 
           <!-- selfie ID card -->
           <div class="selfie">
-            <h3>צלם סלפי וקבל תעודה</h3>
-            <button type="button" class="btn-name" id="nameBtn">איך אתה קורא לעצמך?</button>
+            <h3>התעודה שלך</h3>
+            <p>לתעודה חובה: בחירה בחלק 1 (מתי היית שמן?), שם, נתוני BMI מלאים (גיל, מין, גובה, משקל) וסלפי. שבירת דיאטות ושמירה על משקל — רשות, אפשר להשאיר על אפס.</p>
+            <button type="button" class="btn-name" id="nameBtn">איך אתה קורא לעצמך? (חובה לתעודה)</button>
             <div class="selfie-btns">
-              <button type="button" class="btn-selfie" id="selfieBtn">צלם סלפי לתעודה</button>
+              <button type="button" class="btn-selfie" id="selfieBtn">צלם סלפי לתעודה (חובה)</button>
               <button type="button" class="btn-upload" id="uploadBtn">או בחר תמונה קיימת</button>
             </div>
             <input type="file" id="selfieInput" accept="image/*" capture="user" class="sr-only" aria-label="צילום סלפי">
             <input type="file" id="uploadInput" accept="image/*" class="sr-only" aria-label="בחירת תמונה קיימת">
+
+            <div class="cert-placeholder" id="certPlaceholder">
+              <p id="certPlaceholderText">עוד אין תעודה — חסרה בחירה בחלק 1, נתוני BMI מלאים, שם וסלפי.</p>
+              <button type="button" class="btn-name" id="certNameBtn">בחר בחלק 1: מתי היית שמן?</button>
+            </div>
 
             <div class="id-preview" id="idPreview">
               <img id="idImg" alt="תעודת שמן">
@@ -759,7 +784,7 @@
 <div class="name-overlay" id="nameOverlay" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <div class="box">
     <h3 id="nameTitle">איך אתה קורא לעצמך?</h3>
-    <p class="name-hint">מילה אחת, עד 10 תווים צמודים בלי רווחים. אפשר גם סימנים אחרים.</p>
+    <p class="name-hint">חובה לתעודה. מילה אחת, עד 10 תווים צמודים בלי רווחים. אפשר גם סימנים אחרים.</p>
     <input type="text" id="nameInput" maxlength="10" autocomplete="off" autocapitalize="off"
            spellcheck="false" enterkeyhint="done" aria-label="השם שלך">
     <p class="name-preview" id="namePreview" aria-live="polite"></p>
@@ -815,7 +840,14 @@
   ];
 
   /* ---------- state ---------- */
-  var ageBtns  = Array.prototype.slice.call(document.querySelectorAll("#ages .opt"));
+  var ageBtns  = Array.prototype.slice.call(document.querySelectorAll("#ages .opt:not(.never)"));
+  var neverBtn = document.getElementById("neverBtn");
+  /* Step 1 is mandatory for the certificate: at least one rubric —
+     an age period, or "מעולם לא הייתי שמן" (0 points). */
+  function agesChosen(){
+    return neverBtn.getAttribute("aria-pressed")==="true" ||
+      ageBtns.some(function(b){ return b.getAttribute("aria-pressed")==="true"; });
+  }
   var keptTimes = 0; /* times kept a normal weight for over a year, 0-5 */
   var diets = 0;
   var sex = null; /* "male" | "female" | null */
@@ -866,23 +898,24 @@
 
   function dietPoints(){ return diets===0 ? 0 : 10 + 3*(diets-1); }
 
-  /* ---------- BMI: computed only from filled data, never pre-selected ---------- */
+  /* ---------- BMI: mandatory for the certificate ----------
+     All four fields — age, sex, height and weight — must be filled
+     with valid values. Until then there is no BMI score and no
+     certificate; the missing fields are named so the user can fill
+     exactly what is lacking. */
   function readBmi(){
     var age = parseFloat(ageInput.value);
     var h = parseFloat(heightInput.value);
     var w = parseFloat(weightInput.value);
-    var missing = [];
-    if (!ageInput.value || isNaN(age)) missing.push("גיל");
-    if (!sex) missing.push("מין");
-    if (!heightInput.value || isNaN(h)) missing.push("גובה");
-    if (!weightInput.value || isNaN(w)) missing.push("משקל");
-    if (missing.length) return { ready:false, missing:missing };
-
-    var invalid = [];
-    if (age < 5 || age > 120) invalid.push("גיל בין 5 ל־120");
-    if (h < 80 || h > 250) invalid.push("גובה בין 80 ל־250 ס״מ");
-    if (w < 25 || w > 400) invalid.push("משקל בין 25 ל־400 ק״ג");
-    if (invalid.length) return { ready:false, invalid:invalid };
+    var missing = [], missingKeys = [];
+    if (!ageInput.value || isNaN(age)) { missing.push("גיל"); missingKeys.push("age"); }
+    else if (age < 1 || age > 120) { missing.push("גיל תקין"); missingKeys.push("age"); }
+    if (!sex) { missing.push("מין"); missingKeys.push("sex"); }
+    if (!heightInput.value || isNaN(h)) { missing.push("גובה"); missingKeys.push("height"); }
+    else if (h < 80 || h > 250) { missing.push("גובה תקין"); missingKeys.push("height"); }
+    if (!weightInput.value || isNaN(w)) { missing.push("משקל"); missingKeys.push("weight"); }
+    else if (w < 25 || w > 400) { missing.push("משקל תקין"); missingKeys.push("weight"); }
+    if (missing.length) return { ready:false, missing:missing, missingKeys:missingKeys };
 
     var bmi = w / Math.pow(h/100, 2);
     var cat, pts;
@@ -892,25 +925,29 @@
     else if (bmi < 40){ cat = "השמנה (Obese)"; pts = 12; }
     else { cat = "השמנה חולנית (Morbidly Obese)"; pts = 18; }
 
-    return { ready:true, age:age, sex:sex, height:h, weight:w,
+    return { ready:true, missing:[], missingKeys:[], age:age, height:h, weight:w,
              bmi:bmi, bmiText:bmi.toFixed(1), category:cat, points:pts };
   }
 
   function compute(){
     var rows = [], total = 0;
-    ageBtns.forEach(function(b){
-      var on = b.getAttribute("aria-pressed")==="true";
-      var pts = on ? +b.dataset.points : 0;
-      total += pts;
-      rows.push({label:b.dataset.label, pts:pts});
-    });
+    if (neverBtn.getAttribute("aria-pressed")==="true"){
+      rows.push({label:neverBtn.dataset.label, pts:0});
+    } else {
+      ageBtns.forEach(function(b){
+        var on = b.getAttribute("aria-pressed")==="true";
+        var pts = on ? +b.dataset.points : 0;
+        total += pts;
+        rows.push({label:b.dataset.label, pts:pts});
+      });
+    }
 
     var bmi = readBmi();
     if (bmi.ready){
       total += bmi.points;
       rows.push({label:"BMI נוכחי " + bmi.bmiText + " — " + bmi.category, pts:bmi.points});
     } else {
-      rows.push({label:"BMI נוכחי — ממתין למילוי נתונים", pts:null, pending:true});
+      rows.push({label:"BMI נוכחי — חסר: " + bmi.missing.join(", "), pts:0});
     }
 
     var dp = dietPoints();
@@ -929,7 +966,7 @@
       rows.push({label:"שמירה על משקל תקין מעל לשנה: אף פעם", pts:0});
     }
 
-    return { total:total, rows:rows, bmi:bmi, complete:bmi.ready };
+    return { total:total, rows:rows, bmi:bmi };
   }
 
   function fmt(pts){
@@ -938,10 +975,18 @@
     return "0";
   }
 
+  var bmiNudge = false;
+  var agesNudge = false; /* highlight step 1 once the user is directed to it */
+  var certWasReady = false; /* highlight missing BMI fields once the user is directed to them */
   function renderBmiBox(bmi){
+    ageInput.classList.toggle("missing", bmiNudge && bmi.missingKeys.indexOf("age") !== -1);
+    heightInput.classList.toggle("missing", bmiNudge && bmi.missingKeys.indexOf("height") !== -1);
+    weightInput.classList.toggle("missing", bmiNudge && bmi.missingKeys.indexOf("weight") !== -1);
+    sexMale.classList.toggle("missing", bmiNudge && bmi.missingKeys.indexOf("sex") !== -1);
+    sexFemale.classList.toggle("missing", bmiNudge && bmi.missingKeys.indexOf("sex") !== -1);
     if (!bmi.ready){
       bmiResult.className = "bmi-result";
-      bmiResult.textContent = "BMI —";
+      bmiResult.textContent = "BMI — חובה לתעודה. עוד חסר: " + bmi.missing.join(", ") + ".";
       return;
     }
     bmiResult.className = "bmi-result ready";
@@ -987,8 +1032,8 @@
 
     var html = "";
     r.rows.forEach(function(row){
-      var cls = "brow" + (row.pending ? " pending" : (row.pts===0 ? " zero" : ""));
-      var val = row.pending ? "?" : fmt(row.pts);
+      var cls = "brow" + (row.pts===0 ? " zero" : "");
+      var val = fmt(row.pts);
       html += '<div class="' + cls + '">' +
                 "<span>" + row.label.replace(/(\d+–\d+)/g, '<span dir="ltr">$1</span>') + "</span>" +
                 '<span class="v' + (row.pts<0 ? " neg" : "") + '">' + val + "</span>" +
@@ -1010,23 +1055,40 @@
       dietPts.innerHTML = "10 על הראשונה + 3×" + (diets-1) + " על הנוספות = <b>+" + dietPoints() + " נק׳</b>";
     }
 
-    /* keep an already-made ID card in sync with the answers */
-    if (pixelCanvas){
-      if (r.complete){ generateIdCard(r); }
-      else {
-        idPreview.classList.remove("show");
-        selfieMsg.textContent = "התעודה תחכה עד שנתוני ה־BMI יהיו מלאים — ואז היא תתעדכן לבד.";
-      }
-    }
+    /* The score is always available, but the certificate is gated:
+       a choice in step 1 (an age period or "מעולם לא הייתי שמן"),
+       a name, full BMI data (age, sex, height, weight) AND a selfie
+       are all mandatory. Broken diets and kept weight stay optional
+       and may stay at zero. */
+    var agesMissing = agesNudge && !agesChosen();
+    ageBtns.forEach(function(b){ b.classList.toggle("missing", agesMissing); });
+    neverBtn.classList.toggle("missing", agesMissing);
+    syncCertVisibility();
+    var certReady = !!(agesChosen() && displayName && r.bmi.ready && pixelCanvas);
+    if (certReady) generateIdCard(r);
+    else invalidateCert();
+    if (certReady && !certWasReady)
+      selfieMsg.textContent = "התעודה מוכנה! לחצו על הכפתור כדי לשלוח את התמונה בוואטסאפ.";
+    certWasReady = certReady;
     return r;
   }
 
-  /* ---------- age toggles ---------- */
+  /* ---------- age toggles ----------
+     Periods accumulate; "מעולם לא הייתי שמן" is exclusive: choosing
+     it clears every period, and choosing a period clears it. */
   ageBtns.forEach(function(b){
     b.addEventListener("click", function(){
-      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true" ? "false" : "true");
+      var turningOn = b.getAttribute("aria-pressed")!=="true";
+      b.setAttribute("aria-pressed", turningOn ? "true" : "false");
+      if (turningOn) neverBtn.setAttribute("aria-pressed","false");
       update();
     });
+  });
+  neverBtn.addEventListener("click", function(){
+    var turningOn = neverBtn.getAttribute("aria-pressed")!=="true";
+    neverBtn.setAttribute("aria-pressed", turningOn ? "true" : "false");
+    if (turningOn) ageBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    update();
   });
 
   /* ---------- kept-weight counter (0-5 times, -15 each) ---------- */
@@ -1156,6 +1218,9 @@
   var selfieInput = document.getElementById("selfieInput");
   var uploadInput = document.getElementById("uploadInput");
   var idPreview = document.getElementById("idPreview");
+  var certPlaceholder = document.getElementById("certPlaceholder");
+  var certPlaceholderText = document.getElementById("certPlaceholderText");
+  var certNameBtn = document.getElementById("certNameBtn");
   var idImg = document.getElementById("idImg");
   var whatsappBtn = document.getElementById("whatsappBtn");
   var selfieMsg = document.getElementById("selfieMsg");
@@ -1171,6 +1236,7 @@
   var idFile = null;
   var idUrl = null;
   var idGenToken = 0;
+  var scrollToCert = false; /* scroll to the preview once it is drawn */
 
   /* ---------- name: "איך אתה קורא לעצמך?" ----------
      One word of up to 10 attached characters (other characters allowed,
@@ -1185,13 +1251,76 @@
   }
   function syncNamePreview(){
     var v = cleanName(nameInput.value);
-    namePreview.textContent = v ? "בתעודה יופיע: " + v + " השמן" : "";
+    namePreview.classList.remove("error");
+    nameInput.classList.remove("error");
+    namePreview.textContent = v ? "בתעודה יופיע: " + v + " השמן"
+                                : "בלי שם אין תעודה — מילה אחת מספיקה.";
+  }
+  /* What still blocks the certificate, in filling order: a choice in
+     step 1 first, then BMI (step 2), then the name, then the selfie. */
+  function certMissing(){
+    var bmi = readBmi();
+    var list = [];
+    if (!agesChosen()) list.push({ key:"ages", label:"בחירה בחלק 1 (מתי היית שמן?)" });
+    if (!bmi.ready) list.push({ key:"bmi", label:"נתוני BMI מלאים (חסר: " + bmi.missing.join(", ") + ")" });
+    if (!displayName) list.push({ key:"name", label:"שם" });
+    if (!pixelCanvas) list.push({ key:"selfie", label:"סלפי" });
+    return list;
+  }
+  function certMissingMessage(){
+    var list = certMissing();
+    if (!list.length) return "התעודה עוד מתבשלת — נסו שוב בעוד רגע.";
+    return "קודם צריך להשלים לתעודה: " +
+      list.map(function(m){ return m.label; }).join(", ") + ".";
+  }
+  /* Direct the user to the first missing piece and say what is missing. */
+  function directToMissing(){
+    var list = certMissing();
+    if (!list.length) return false;
+    selfieMsg.textContent = certMissingMessage();
+    var first = list[0].key;
+    if (first === "ages"){
+      agesNudge = true;
+      update();
+      document.getElementById("agesSection").scrollIntoView(
+        { behavior: reduceMotion ? "auto" : "smooth", block:"center" });
+      ageBtns[0].focus({ preventScroll:true });
+    } else if (first === "bmi"){
+      bmiNudge = true;
+      update();
+      document.getElementById("bmiSection").scrollIntoView(
+        { behavior: reduceMotion ? "auto" : "smooth", block:"center" });
+      var keys = readBmi().missingKeys;
+      if (keys.indexOf("age") !== -1) openKeypad(ageInput);
+      else if (keys.indexOf("sex") !== -1) sexMale.focus({ preventScroll:true });
+      else if (keys.indexOf("height") !== -1) openKeypad(heightInput);
+      else if (keys.indexOf("weight") !== -1) openKeypad(weightInput);
+    } else if (first === "name"){
+      openName();
+    } else {
+      selfieBtn.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"center" });
+      selfieBtn.focus({ preventScroll:true });
+    }
+    return true;
+  }
+  /* No stale certificate survives a missing requirement: if the BMI
+     data is cleared after a certificate was produced, it is withdrawn. */
+  function invalidateCert(){
+    idGenToken++;
+    if (idBlob || idUrl){
+      idBlob = null;
+      idFile = null;
+      if (idUrl){ URL.revokeObjectURL(idUrl); idUrl = null; }
+      idImg.removeAttribute("src");
+      overlayImg.removeAttribute("src");
+    }
+    idPreview.classList.remove("show");
   }
   function syncNameBtn(){
     nameBtn.innerHTML = displayName
       ? 'איך אתה קורא לעצמך? <span class="chosen">' +
         displayName.replace(/&/g,"&amp;").replace(/</g,"&lt;") + " השמן</span>"
-      : "איך אתה קורא לעצמך?";
+      : "איך אתה קורא לעצמך? (חובה לתעודה)";
   }
   function openName(){
     nameInput.value = displayName;
@@ -1201,6 +1330,7 @@
   }
   function closeName(){ nameOverlay.classList.remove("show"); }
   nameBtn.addEventListener("click", openName);
+  certNameBtn.addEventListener("click", directToMissing);
   document.getElementById("nameCancel").addEventListener("click", closeName);
   nameOverlay.addEventListener("click", function(e){
     if (e.target === nameOverlay) closeName();
@@ -1214,11 +1344,27 @@
     if (e.key === "Enter"){ e.preventDefault(); confirmName(); }
   });
   function confirmName(){
-    displayName = cleanName(nameInput.value);
+    var v = cleanName(nameInput.value);
+    if (!v){
+      namePreview.textContent = "חייבים למלא שם כדי להפיק תעודה.";
+      namePreview.classList.add("error");
+      nameInput.classList.add("error");
+      nameInput.focus();
+      return;
+    }
+    displayName = v;
     syncNameBtn();
     closeName();
-    /* an already-made certificate picks the name up immediately */
-    if (pixelCanvas && lastResult && lastResult.complete) generateIdCard(lastResult);
+    syncCertVisibility();
+    if (certMissing().length){
+      /* name is in, but BMI and/or the selfie are still mandatory */
+      directToMissing();
+      return;
+    }
+    /* everything mandatory is in — produce the certificate */
+    scrollToCert = true;
+    if (lastResult) generateIdCard(lastResult);
+    selfieMsg.textContent = "התעודה מוכנה! לחצו על הכפתור כדי לשלוח את התמונה בוואטסאפ.";
   }
   document.getElementById("nameConfirm").addEventListener("click", confirmName);
 
@@ -1239,17 +1385,16 @@
       return;
     }
     var r = lastResult || compute();
-    if (!r.complete){
-      idPreview.classList.remove("show");
-      selfieMsg.textContent = "הסלפי מוכן! עכשיו מלאו את נתוני ה־BMI בחלק 2 — והתעודה תופק מיד.";
-      document.getElementById("bmiSection").scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth", block:"center"
-      });
+    if (certMissing().length){
+      selfieMsg.textContent = "הסלפי מוכן — נשאר להשלים: " +
+        certMissing().map(function(m){ return m.label; }).join(", ") +
+        ", והתעודה תופק מיד.";
+      directToMissing();
       return;
     }
+    scrollToCert = true;
     generateIdCard(r);
     selfieMsg.textContent = "התעודה מוכנה! לחצו על הכפתור כדי לשלוח את התמונה בוואטסאפ.";
-    idPreview.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"center" });
   }
 
   function handlePhoto(input){
@@ -1442,8 +1587,24 @@
     ctx.restore();
   }
 
+  function syncCertVisibility(){
+    var list = certMissing();
+    certPlaceholder.hidden = list.length === 0;
+    if (list.length){
+      idPreview.classList.remove("show");
+      certPlaceholderText.textContent = "עוד אין תעודה — חסר: " +
+        list.map(function(m){ return m.label; }).join(", ") + ".";
+      certNameBtn.textContent =
+        list[0].key === "ages" ? "בחר בחלק 1: מתי היית שמן?" :
+        list[0].key === "bmi" ? "מלא נתוני BMI" :
+        list[0].key === "name" ? "מלא שם" : "צלם סלפי לתעודה";
+    }
+  }
+
   function generateIdCard(r){
-    if (!pixelCanvas || !r.complete) return;
+    /* no certificate without a step-1 choice, a name, full BMI data
+       and a selfie */
+    if (!r || !agesChosen() || !displayName || !pixelCanvas || !r.bmi || !r.bmi.ready) return;
     var token = ++idGenToken;
     var draw = function(){
       if (token !== idGenToken) return;
@@ -1497,17 +1658,19 @@
       var px0 = W - 56 - 348, py0 = 176, pw = 348, ph = 430;
       ctx.save();
       roundRect(ctx, px0, py0, pw, ph, 18); ctx.clip();
-      /* crop the square pixel portrait to portrait, biased to the face;
-         no smoothing, so the big square pixels stay hard-edged */
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(pixelCanvas, 70, 0, 500, 640, px0, py0, pw, ph);
-      ctx.imageSmoothingEnabled = true;
+      if (pixelCanvas){
+        /* crop the square pixel portrait to portrait, biased to the face;
+           no smoothing, so the big square pixels stay hard-edged */
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(pixelCanvas, 70, 0, 500, 640, px0, py0, pw, ph);
+        ctx.imageSmoothingEnabled = true;
+      }
       ctx.restore();
       ctx.strokeStyle = INK; ctx.lineWidth = 6;
       roundRect(ctx, px0, py0, pw, ph, 18); ctx.stroke();
 
       /* name under the photo: "<name> השמן" */
-      if (displayName){
+      {
         var nameText = displayName + " השמן";
         var nameSize = 52;
         ctx.direction = "rtl";
@@ -1577,6 +1740,10 @@
         overlayImg.src = idUrl;
         document.getElementById("overlayDownload").href = idUrl;
         idPreview.classList.add("show");
+        if (scrollToCert){
+          scrollToCert = false;
+          idPreview.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"center" });
+        }
       }, "image/png");
     };
 
@@ -1616,7 +1783,7 @@
      even where programmatic downloads / file sharing are blocked. */
   function showOverlay(mode){
     if (!idBlob){
-      selfieMsg.textContent = "קודם צריך להפיק את התעודה עם סלפי.";
+      selfieMsg.textContent = certMissingMessage();
       return;
     }
     overlayTitle.textContent = "שליחת התעודה בוואטסאפ";
@@ -1640,7 +1807,8 @@
      full-screen image, whose long-press menu shares it to WhatsApp. */
   whatsappBtn.addEventListener("click", function(){
     if (!idBlob){
-      selfieMsg.textContent = "קודם צריך להפיק את התעודה עם סלפי.";
+      selfieMsg.textContent = certMissingMessage();
+      directToMissing();
       return;
     }
     var shared = shareImage();
@@ -1660,6 +1828,8 @@
   /* ---------- reset ---------- */
   document.getElementById("resetBtn").addEventListener("click", function(){
     ageBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    neverBtn.setAttribute("aria-pressed","false");
+    agesNudge = false;
     keptTimes = 0;
     diets = 0;
     dietSlider.value = "0";
@@ -1669,6 +1839,7 @@
     sexMale.setAttribute("aria-pressed","false");
     sexFemale.setAttribute("aria-pressed","false");
     displayName = "";
+    bmiNudge = false;
     syncNameBtn();
     closeName();
     pixelCanvas = null;
@@ -1679,6 +1850,7 @@
     overlayImg.removeAttribute("src");
     hideOverlay();
     idPreview.classList.remove("show");
+    scrollToCert = false;
     selfieMsg.textContent = "";
     update();
     window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
